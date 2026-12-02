@@ -747,7 +747,9 @@ body.rd .composer input:focus-visible{outline:none;}
 body.rd .mic-btn,body.rd .send-btn{width:48px;height:48px;border-radius:3px;background:transparent;color:var(--nw-primair);}
 body.rd .mic-btn:hover,body.rd .send-btn:hover:not(:disabled){background:var(--nw-grond);color:var(--nw-hover);}
 body.rd .send-btn:disabled{background:transparent;color:var(--nw-rand);}
-body.rd .send-btn.stoppen{background:transparent;color:var(--nw-grijs);}
+/* stopknop tijdens het zoeken: rond, zoals de pijlen van de site; rood bij aanwijzen */
+body.rd .send-btn.stoppen{background:transparent;color:var(--nw-primair);}
+body.rd .send-btn.stoppen:hover:not(:disabled){background:transparent;color:#d52b1e;}
 body.rd .pill-btn{border:0;border-radius:3px;background:transparent;color:var(--nw-primair);font-weight:700;height:48px;}
 body.rd .pill-btn:hover{background:var(--nw-grond);color:var(--nw-hover);}
 /* "Leo onthoudt" staat niet in de redesign; de context werkt wel gewoon door. */
@@ -859,7 +861,7 @@ body.rd .viewer-close{border-radius:3px;}
         <div class="composer-pill">
           <input id="input" type="text" placeholder="Typ hier de vraag van de burger…" autocomplete="off" autofocus />
           <button type="button" id="mic" class="mic-btn" title="Start luistermodus (spraak → automatisch passende antwoorden)" aria-label="Luistermodus starten" hidden><svg class="i-rd" viewBox="0 0 64 64" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M46,24.5c-1.1,0-2,.4-2,1.5v7c0,7-6.02,12.62-13.16,11.94-6.22-.58-10.84-6.05-10.84-12.3v-6.65c0-1.1-.9-1.5-2-1.5s-2,.4-2,1.5v6.54c0,7.85,5.5,14.7,13,16.16v5.2l3.73,.74c.32,.1,.27,.31,.25,.36h-5.98c-2.76,0-5,2.24-5,5h20c0-2.76-2.24-5-5-5h-2v-6.3c7.39-1.41,13-7.91,13-15.7v-7c0-1.1-.9-1.5-2-1.5"/><path d="M32,43c5.52,0,10-4.48,10-10v-8h-9c-.55,0-1-.45-1-1s.45-1,1-1h9v-3h-9c-.55,0-1-.45-1-1s.45-1,1-1h9v-3h-9c-.55,0-1-.45-1-1s.45-1,1-1h8.8c-.93-4.56-4.96-8-9.8-8-5.52,0-10,4.48-10,10v18c0,5.52,4.48,10,10,10"/></svg><svg class="i-oud" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-          <button type="submit" id="send" class="send-btn" disabled title="Zoeken" aria-label="Zoeken"><svg class="ico-send i-rd" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="m20.59,17.77l-4.54-4.53c.52-.96.81-2.07.81-3.24,0-3.78-3.07-6.85-6.85-6.85s-6.85,3.07-6.85,6.85,3.07,6.85,6.85,6.85c1.15,0,2.24-.29,3.2-.8l4.55,4.55c.71.71,1.87.71,2.58,0l.25-.25c.71-.71.71-1.87,0-2.58m-14.72-7.77c0-2.29,1.86-4.15,4.15-4.15s4.15,1.86,4.15,4.15-1.86,4.15-4.15,4.15-4.15-1.86-4.15-4.15"/></svg><svg class="ico-send i-oud" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg><svg class="ico-stop" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+          <button type="submit" id="send" class="send-btn" disabled title="Zoeken" aria-label="Zoeken"><svg class="ico-send i-rd" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="m20.59,17.77l-4.54-4.53c.52-.96.81-2.07.81-3.24,0-3.78-3.07-6.85-6.85-6.85s-6.85,3.07-6.85,6.85,3.07,6.85,6.85,6.85c1.15,0,2.24-.29,3.2-.8l4.55,4.55c.71.71,1.87.71,2.58,0l.25-.25c.71-.71.71-1.87,0-2.58m-14.72-7.77c0-2.29,1.86-4.15,4.15-4.15s4.15,1.86,4.15,4.15-1.86,4.15-4.15,4.15-4.15-1.86-4.15-4.15"/></svg><svg class="ico-send i-oud" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg><svg class="ico-stop i-rd" viewBox="0 0 26 26" width="28" height="28" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="currentColor"/><rect x="8.5" y="8.5" width="9" height="9" rx="1" fill="#fff"/></svg><svg class="ico-stop i-oud" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
           <span class="spraak-el spraak-status" id="spraak-status" hidden>Luistert mee…</span>
           <span class="spraak-el spraak-live" id="spraak-live" hidden></span>
           <span class="spraak-el spraak-meter" id="spraak-meter" hidden><i style="width:0"></i></span>
@@ -3206,7 +3208,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 171";
+const APP_VERSION="build 172";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
 
