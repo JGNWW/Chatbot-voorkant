@@ -63,6 +63,14 @@ main{padding:8px var(--zijkant) 24px;}
 .blok li::marker{color:var(--primair);}
 .tip{display:flex;gap:12px;align-items:flex-start;background:var(--grond);padding:14px 16px;margin:14px 0 4px;font-size:1rem;}
 .tip .ic{font-size:24px;color:var(--primair);margin-top:1px;}
+.kleuren{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 4px;}
+.kleur{border:1px dashed var(--rand);padding:14px 16px;background:#fff;font-size:1rem;}
+.kleur .vb-label{color:#000;font-weight:700;}
+.kleur.oranje .vb-label{color:var(--oranje-tekst);}
+.kleur.blauw .vb-label{color:var(--primair);}
+.kleur .vb-kaart{margin-top:10px;}
+.bronregel{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--primair);}
+@media (max-width:760px){.kleuren{grid-template-columns:1fr;}}
 .tip.let{background:#fff8e6;}
 .tip.let .ic{color:#b37400;}
 /* kleine voorbeelden van wat je in Leo ziet */
@@ -136,14 +144,14 @@ main{padding:8px var(--zijkant) 24px;}
   </div>
   <div class="hero">
     <h1>Over Leo</h1>
-    <p>Leo zoekt het antwoord op de vraag van de burger op NederlandWereldwijd.nl en laat de tekst letterlijk zien. Op deze pagina lees je wat Leo kan en hoe je elke functie gebruikt.</p>
+    <p>Leo zoekt het antwoord op de vraag van de klant op NederlandWereldwijd.nl en laat de tekst letterlijk zien. Op deze pagina lees je wat Leo kan en hoe je elke functie gebruikt.</p>
   </div>
 </header>
 
 <main id="inhoud">
   <h2 class="sectie-kop" id="functies">Alle functies</h2>
   <ul class="pijllijst">
-    <li><a href="#wat"><svg class="rondpijl"><use href="#i-rondpijl"/></svg><span>Wat is Leo?</span></a></li>
+    <li><a href="#wat"><svg class="rondpijl"><use href="#i-rondpijl"/></svg><span>Wie is Leo?</span></a></li>
     <li><a href="#vragen"><svg class="rondpijl"><use href="#i-rondpijl"/></svg><span>Een vraag stellen</span></a></li>
     <li><a href="#antwoord"><svg class="rondpijl"><use href="#i-rondpijl"/></svg><span>Het antwoord lezen</span></a></li>
     <li><a href="#bronnen"><svg class="rondpijl"><use href="#i-rondpijl"/></svg><span>Bronnen bekijken</span></a></li>
@@ -155,18 +163,27 @@ main{padding:8px var(--zijkant) 24px;}
   </ul>
 
   <section class="blok" id="wat">
-    <h2><span class="nr">1</span> Wat is Leo?</h2>
-    <p>Leo is een assistent voor voorlichters van NederlandWereldwijd. Je typt of zegt de vraag van de burger. Leo zoekt in alle pagina's van NederlandWereldwijd.nl de passage die de vraag beantwoordt en laat die <strong>letterlijk</strong> zien, met de bron erbij.</p>
-    <p>De bron is leidend. Leo schrijft geen eigen antwoord, maar zet de juiste stukken tekst van de site achter elkaar. Hooguit staat er een korte verbindende zin tussen, zodat het antwoord goed leest.</p>
-    <div class="tip"><svg class="ic"><use href="#i-info"/></svg><div><strong>Kleuren in Leo.</strong> Oranje is alleen voor jou als voorlichter: de vraag van de burger en interne informatie. Blauw is wat voor de burger bedoeld is: het antwoord en de bronnen.</div></div>
-    <div class="tip let"><svg class="ic"><use href="#i-let"/></svg><div>Leo is een testomgeving. Controleer het antwoord altijd in de bron voordat je het aan de burger doorgeeft.</div></div>
+    <h2><span class="nr">1</span> Wie is Leo?</h2>
+    <p>Leo is een assistent voor voorlichters van NederlandWereldwijd. Je typt of zegt de vraag van de klant. Leo zoekt met behulp van AI in alle pagina's van NederlandWereldwijd.nl de passage die de vraag beantwoordt en laat die <strong>letterlijk</strong> zien, met de bron erbij.</p>
+    <p>Leo verzint geen eigen antwoord, maar zet de juiste stukken tekst van de site achter elkaar. AI wordt alleen gebruikt om het antwoord te zoeken. Niet om een antwoord te genereren.</p>
+    <h3>Kleuren in Leo</h3>
+    <div class="kleuren">
+      <div class="kleur oranje"><span class="vb-label">Oranje · alleen voor jou als voorlichter</span>
+        <div class="vb-vraag"><small>Vraag van de klant</small><b>Mijn paspoort is gestolen, wat nu?</b></div>
+        <div class="vb-kaart intern"><span class="vb-kop">Interne informatie</span>Aanwijzingen uit een werkinstructie. Niet voorlezen.</div>
+      </div>
+      <div class="kleur blauw"><span class="vb-label">Blauw · voor de klant</span>
+        <div class="vb-kaart"><span class="vb-kop">Openbare informatie</span>Het antwoord dat je mag voorlezen of doorsturen. <span class="nr-chip">1</span></div>
+        <div class="bronregel"><svg class="rondpijl"><use href="#i-rondpijl"/></svg>Bron op NederlandWereldwijd.nl</div>
+      </div>
+    </div>
   </section>
 
   <section class="blok" id="vragen">
     <h2><span class="nr">2</span> Een vraag stellen</h2>
     <ul>
-      <li><strong>Typen.</strong> Typ de vraag van de burger in het zoekveld en druk op Enter of op het vergrootglas.</li>
-      <li><strong>Veelgestelde vragen.</strong> Op het startscherm staan voorbeeldvragen. Klik erop om ze meteen te stellen.</li>
+      <li><strong>Typen.</strong> Typ de vraag van de klant in het zoekveld en druk op Enter of op het vergrootglas.</li>
+      <li><strong>Veelgestelde vragen.</strong> Op het startscherm staan de meest gestelde vragen van die dag. Klik erop om ze meteen te stellen.</li>
       <li><strong>Stoppen.</strong> Duurt het zoeken te lang of zie je dat de vraag niet klopt? Tijdens het zoeken wordt het vergrootglas een stopknop.</li>
       <li><strong>Vraag aanpassen.</strong> Ga met de muis over je vraag en klik op het potlood. De vraag komt terug in het zoekveld, zodat je hem kunt verbeteren.</li>
       <li><strong>Nieuw gesprek.</strong> Begint er een ander gesprek? Klik op <em>Nieuw gesprek</em> (het pijltje in een rondje). Leo vergeet dan alles van het vorige gesprek.</li>
@@ -177,12 +194,11 @@ main{padding:8px var(--zijkant) 24px;}
     <h2><span class="nr">3</span> Het antwoord lezen</h2>
     <p>Elke vraag krijgt een nummer. Daaronder staat het antwoord in een witte kaart met een blauwe rand.</p>
     <div class="vb"><span class="vb-label">Voorbeeld</span>
-      <div class="vb-vraag"><small>Vraag van de burger</small><b>Mijn rijbewijs is gestolen in het buitenland, wat nu?</b></div>
+      <div class="vb-vraag"><small>Vraag van de klant</small><b>Mijn rijbewijs is gestolen in het buitenland, wat nu?</b></div>
       <div class="vb-kaart">Bent u buiten Nederland en is uw Nederlandse rijbewijs kwijt of gestolen? Dan mag u niet autorijden. Wat u kunt doen, hangt af van uw situatie. <span class="nr-chip">1</span></div>
     </div>
     <ul>
       <li><strong>Letterlijke tekst.</strong> De tekst in de kaart komt woord voor woord van NederlandWereldwijd.nl. Opsommingen en tabellen houden hun vorm.</li>
-      <li><strong>Gecontroleerd.</strong> Leo zoekt elke passage terug op de bronpagina. Lukt dat niet precies, dan krijgt de passage een <span style="color:var(--oranje-tekst);font-weight:700">oranje streep</span>: lees dan extra goed na in de bron.</li>
       <li><strong>Let op op deze pagina.</strong> Staat er op de bronpagina een belangrijke waarschuwing, dan zie je een geel blok <em>Let op</em>. Klik erop om het te openen.</li>
       <li><strong>Geen antwoord?</strong> Staat het antwoord niet op de site, dan zegt Leo dat eerlijk. Soms stelt Leo voor: <em>Bedoelde je misschien…</em> met pagina's die wel in de buurt komen.</li>
     </ul>
@@ -190,20 +206,20 @@ main{padding:8px var(--zijkant) 24px;}
 
   <section class="blok" id="bronnen">
     <h2><span class="nr">4</span> Bronnen bekijken</h2>
-    <p>Achter elke passage staat een blauw nummer, zoals <span class="nr-chip">1</span>. Dat nummer is de bron.</p>
+    <p>Achter elke passage staat een nummer, zoals <span class="nr-chip">1</span>. Dat nummer is de bron.</p>
     <ul>
       <li><strong>Even kijken.</strong> Ga met de muis over het nummer of de brontitel. Je ziet de paginatitel, waar het stuk op de pagina staat en een stukje van de tekst.</li>
       <li><strong>Hele bron openen.</strong> Klik op het nummer of de brontitel. Rechts opent de bronpagina, met de geciteerde passage geel gemarkeerd.</li>
-      <li><strong>Live pagina.</strong> In het bronpaneel opent <em>Live pagina ↗</em> de echte pagina op NederlandWereldwijd.nl.</li>
+      <li><strong>Live pagina.</strong> In het bronpaneel opent <em>Live pagina ↗</em> de echte pagina op NederlandWereldwijd.nl. In een nieuw tabblad.</li>
     </ul>
   </section>
 
   <section class="blok oranje" id="intern">
     <h2><span class="nr">5</span> Interne informatie</h2>
-    <p>Hoort er bij de vraag interne informatie uit een werkinstructie, dan staat die in een aparte kaart met een <strong>oranje</strong> rand, boven het antwoord voor de burger.</p>
+    <p>Hoort er bij de vraag interne informatie uit bijvoorbeeld een werkinstructie, dan staat die in een aparte kaart met een <strong>oranje</strong> rand, boven het antwoord voor de klant.</p>
     <div class="vb"><span class="vb-label">Voorbeeld</span>
-      <div class="vb-kaart intern"><span class="vb-kop">Interne informatie</span>Aanwijzingen voor jou als voorlichter. Niet voorlezen aan de burger.</div>
-      <div class="vb-kaart"><span class="vb-kop">Openbare informatie</span>Tekst die je aan de burger mag doorgeven.</div>
+      <div class="vb-kaart intern"><span class="vb-kop">Interne informatie</span>Aanwijzingen voor jou als voorlichter. Niet voorlezen aan de klant.</div>
+      <div class="vb-kaart"><span class="vb-kop">Openbare informatie</span>Tekst die je aan de klant mag doorgeven.</div>
     </div>
     <p>Interne informatie gaat <strong>nooit</strong> mee als je het antwoord kopieert. De kopieerknop staat alleen bij de openbare informatie.</p>
   </section>
@@ -215,16 +231,14 @@ main{padding:8px var(--zijkant) 24px;}
     <p>Typ gewoon de volgende vraag, bijvoorbeeld <em>“En wat kost dat?”</em>. Leo onthoudt waar het gesprek over gaat, zoals het land of het document, en begrijpt dat de vraag daarop voortbouwt. Eerdere vragen klappen in tot één regel. Klik op <em>Toon antwoord</em> om ze weer te zien.</p>
     <div class="vb"><span class="vb-label">Voorbeeld</span>
       <div class="tijdlijn">
-        <div class="tl"><span class="bol">1</span><div class="r"><span><small>Vraag van de burger</small>Mijn rijbewijs is gestolen in het buitenland, wat nu?</span><em>Toon antwoord</em></div></div>
+        <div class="tl"><span class="bol">1</span><div class="r"><span><small>Vraag van de klant</small>Mijn rijbewijs is gestolen in het buitenland, wat nu?</span><em>Toon antwoord</em></div></div>
         <div class="tl nu"><span class="bol">2</span><div class="r"><span><small>Vervolgvraag</small>Ik woon in een ander EU-land</span></div></div>
       </div>
     </div>
-    <h3>Keuzes, uitvragen en stappenplannen</h3>
+    <h3>Keuzes en uitvragen</h3>
     <ul>
-      <li><strong>Wat is uw situatie?</strong> Hangt het antwoord af van de situatie van de burger, dan toont Leo de keuzes van de bronpagina als knoppen. Klik de situatie aan die past.</li>
-      <li><strong>Vraag dit na bij de burger.</strong> Heeft Leo meer informatie nodig, bijvoorbeeld het land waar de burger woont, dan staat er een vraag met een invulveld. Vul het antwoord van de burger in en Leo zoekt verder.</li>
-      <li><strong>Stappenplan.</strong> Staat er op de bronpagina een stappenplan, dan kun je de stappen één voor één doorlopen met <em>Begin bij stap 1</em> en <em>Volgende stap</em>.</li>
-      <li><strong>Nog niet beantwoord.</strong> Stelt de burger meer vragen tegelijk, dan zie je welk deel nog open staat. Klik erop om dat deel te stellen.</li>
+      <li><strong>Wat is uw situatie?</strong> Hangt het antwoord af van de situatie van de klant, dan toont Leo de keuzes van de bronpagina als knoppen. Klik de situatie aan die past.</li>
+      <li><strong>Vraag dit na bij de klant.</strong> Heeft Leo meer informatie nodig, bijvoorbeeld het land waar de klant woont, dan staat er een vraag met een invulveld. Vul het antwoord van de klant in en Leo zoekt verder.</li>
     </ul>
   </section>
 
@@ -234,7 +248,7 @@ main{padding:8px var(--zijkant) 24px;}
       <div class="knoppen"><span class="knop"><svg class="ic"><use href="#i-kopie"/></svg> Kopieer antwoord</span><span class="knop sec">E-mail of WhatsApp ▾</span></div>
     </div>
     <ul>
-      <li><strong>Kopieer antwoord</strong> zet het antwoord, de passages en de bronlink op het klembord. Handig voor een e-mail of chat met de burger.</li>
+      <li><strong>Kopieer antwoord</strong> zet het antwoord, de passages en de bronlink op het klembord. Handig voor een e-mail of chat met de klant.</li>
       <li><strong>Eén passage kopiëren.</strong> Ga met de muis over een passage; rechtsboven verschijnt een kopieerknopje.</li>
       <li><strong>E-mail of WhatsApp</strong> kopieert het antwoord in de vorm die je nodig hebt. <em>Voor e-mail</em>: met aanhef, het antwoord en de bronlink. <em>Voor WhatsApp</em>: alleen het antwoord met de link eronder. In het menu zie je vooraf wat er gekopieerd wordt.</li>
     </ul>
@@ -242,7 +256,7 @@ main{padding:8px var(--zijkant) 24px;}
 
   <section class="blok" id="luisteren">
     <h2><span class="nr">8</span> Luistermodus</h2>
-    <p>In de luistermodus luistert Leo mee met het telefoongesprek en zoekt Leo zelf het antwoord zodra de burger een vraag stelt.</p>
+    <p>In de luistermodus luistert Leo mee met het telefoongesprek en zoekt Leo zelf het antwoord zodra de klant een vraag stelt. Dit gebeurt met een lokaal spraakmodel. Niks wordt via een server verwerkt.</p>
     <ul>
       <li><strong>Starten.</strong> Klik op de microfoon in het zoekveld. De eerste keer laadt Leo het spraakmodel; dat duurt even en gebeurt maar één keer.</li>
       <li><strong>Tijdens het luisteren</strong> wordt het zoekveld een opnamebalk met een rode rand. Je ziet hoe lang Leo al luistert en welke woorden Leo verstaat.</li>

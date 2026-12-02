@@ -656,7 +656,7 @@ body.rd .turn:not(:last-child)::after{content:"";position:absolute;left:16px;top
 body.rd .row.user{justify-content:flex-start;align-items:flex-start;margin-bottom:22px;}
 body.rd .vraagblok{align-items:flex-start;max-width:100%;}
 body.rd .bubble.vraag{background:none;color:#000;font-weight:400;font-size:1.6rem;line-height:1.25;padding:0 0 2px 26px;border-left:3px solid var(--nw-oranje);border-radius:0;max-width:100%;}
-body.rd .bubble.vraag::before{content:"Vraag van de burger";display:block;color:var(--nw-oranje);font-size:1.05rem;line-height:1.4;margin-bottom:2px;}
+body.rd .bubble.vraag::before{content:"Vraag van de klant";display:block;color:var(--nw-oranje);font-size:1.05rem;line-height:1.4;margin-bottom:2px;}
 body.rd .turn+.turn .bubble.vraag::before{content:"Vervolgvraag";}
 body.rd .vraagblok:has(.gesproken) .bubble.vraag::before{content:"Gehoord in het gesprek";}
 body.rd .gesproken,body.rd .via-pagina{text-align:left;margin:6px 0 0 29px;font-size:.85rem;color:var(--nw-grijs);}
@@ -1014,7 +1014,7 @@ body.rd .viewer-close{border-radius:3px;}
       <label class="spraak-optie" title="Alleen nodig om te controleren of u goed verstaan wordt"><input type="checkbox" id="spraak-tekst"> gesprekstekst tonen tijdens spraak</label>
       <button type="button" class="fb-export" id="fb-export" title="Download de lokaal opgeslagen feedback en gemiste vragen als CSV">feedback exporteren ↓</button>
     </div>
-    <section class="rd-hero" aria-label="Welkom"><img src="assets/leo-wit.png" alt=""><div><h2>Leo</h2><p>Jouw voorlichtersassistent</p></div><label for="input">Welke vraag heeft de burger?</label></section>
+    <section class="rd-hero" aria-label="Welkom"><img src="assets/leo-wit.png" alt=""><div><h2>Leo</h2><p>Jouw voorlichtersassistent</p></div><label for="input">Welke vraag heeft de klant?</label></section>
     <main class="conversation" id="conv">
       <p class="empty welcome" id="loadmsg">Corpus laden…</p>
       <div class="samples" id="samples"></div>
@@ -1023,7 +1023,7 @@ body.rd .viewer-close{border-radius:3px;}
       <div class="composer-inner">
         <div class="ctxbar" id="ctxbar" hidden></div>
         <div class="composer-pill">
-          <input id="input" type="text" placeholder="Typ hier de vraag van de burger…" autocomplete="off" autofocus />
+          <input id="input" type="text" placeholder="Typ hier de vraag van de klant…" autocomplete="off" autofocus />
           <button type="button" id="mic" class="mic-btn" title="Start luistermodus (spraak → automatisch passende antwoorden)" aria-label="Luistermodus starten" hidden><svg class="i-rd" viewBox="0 0 64 64" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M46,24.5c-1.1,0-2,.4-2,1.5v7c0,7-6.02,12.62-13.16,11.94-6.22-.58-10.84-6.05-10.84-12.3v-6.65c0-1.1-.9-1.5-2-1.5s-2,.4-2,1.5v6.54c0,7.85,5.5,14.7,13,16.16v5.2l3.73,.74c.32,.1,.27,.31,.25,.36h-5.98c-2.76,0-5,2.24-5,5h20c0-2.76-2.24-5-5-5h-2v-6.3c7.39-1.41,13-7.91,13-15.7v-7c0-1.1-.9-1.5-2-1.5"/><path d="M32,43c5.52,0,10-4.48,10-10v-8h-9c-.55,0-1-.45-1-1s.45-1,1-1h9v-3h-9c-.55,0-1-.45-1-1s.45-1,1-1h9v-3h-9c-.55,0-1-.45-1-1s.45-1,1-1h8.8c-.93-4.56-4.96-8-9.8-8-5.52,0-10,4.48-10,10v18c0,5.52,4.48,10,10,10"/></svg><svg class="i-oud" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
           <button type="submit" id="send" class="send-btn" disabled title="Zoeken" aria-label="Zoeken"><svg class="ico-send i-rd" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="m20.59,17.77l-4.54-4.53c.52-.96.81-2.07.81-3.24,0-3.78-3.07-6.85-6.85-6.85s-6.85,3.07-6.85,6.85,3.07,6.85,6.85,6.85c1.15,0,2.24-.29,3.2-.8l4.55,4.55c.71.71,1.87.71,2.58,0l.25-.25c.71-.71.71-1.87,0-2.58m-14.72-7.77c0-2.29,1.86-4.15,4.15-4.15s4.15,1.86,4.15,4.15-1.86,4.15-4.15,4.15-4.15-1.86-4.15-4.15"/></svg><svg class="ico-send i-oud" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg><svg class="ico-stop i-rd" viewBox="0 0 26 26" width="28" height="28" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="currentColor"/><rect x="8.5" y="8.5" width="9" height="9" rx="1" fill="#fff"/></svg><svg class="ico-stop i-oud" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
           <span class="spraak-el spraak-status" id="spraak-status" hidden>Luistert mee…</span>
@@ -3647,7 +3647,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 178";
+const APP_VERSION="build 179";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
@@ -3679,7 +3679,7 @@ function showWelcome(){
 // Het typvak vertelt in welke staat het gesprek is. Zolang er context is, luidt de uitnodiging
 // "Stel een vervolgvraag" en staat "Nieuw gesprek" ernaast — zo is zichtbaar dat alles wat je
 // vraagt op het vorige voortbouwt, en waar je dat loslaat.
-const PH_EERSTE="Typ hier de vraag van de burger…", PH_VERVOLG="Stel een vervolgvraag";
+const PH_EERSTE="Typ hier de vraag van de klant…", PH_VERVOLG="Stel een vervolgvraag";
 let gesprekLoopt=false,corpusKlaar=false;
 let VRAAG=null,VRAAGNR=0;   // de lopende vraag, zie "Eén vraag tegelijk" verderop
 function refreshComposer(){
@@ -4290,7 +4290,7 @@ function stappenplanHTML(sp){
   return `<div class="stappenplan" role="group" aria-label="Stappenplan">`
     +`<p class="sp-kop">${kop}</p>`
     +`<ol class="sp-lijst">`+titels.map((t,n)=>`<li><span class="sp-nr" aria-hidden="true">${n+1}</span><span>${escapeHtml(t)}</span></li>`).join("")+`</ol>`
-    +(sp.landen?`<p class="sp-voet">Wat u per stap moet doen, verschilt per land. Kies hieronder het land van de burger; dan verschijnt het stappenplan voor dat land.</p>`:"")
+    +(sp.landen?`<p class="sp-voet">Wat u per stap moet doen, verschilt per land. Kies hieronder het land van de klant; dan verschijnt het stappenplan voor dat land.</p>`:"")
     +`</div>`;
 }
 const ICON_VOLGENDE='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
