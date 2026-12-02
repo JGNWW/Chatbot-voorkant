@@ -793,15 +793,7 @@ body.rd .rd-vt{flex:1;min-width:0;}
 body.rd .rd-gec{flex:0 0 auto;align-self:center;font-size:.78rem;font-weight:700;background:var(--nw-focus);border-radius:2px;padding:1px 8px;}
 body.rd .viewer-body .vacc-body{padding:14px 0 6px 32px;}
 /* het citaat: het geel van de site, met een label erboven */
-body.rd .viewer-body mark.hl{background:rgba(255,211,114,.6);box-shadow:0 0 0 3px rgba(255,211,114,.6);border-radius:0;color:#000;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
-/* Staat een heel blok (alinea, opsomming, stapkop) in het citaat, dan één geel vlak met een rechte
-   linkerrand, in plaats van een markering die per regel anders begint en eindigt. Opeenvolgende
-   blokken sluiten op elkaar aan. */
-body.rd .viewer-body .rd-hl-blok{background:rgba(255,211,114,.6);box-shadow:-10px 0 0 rgba(255,211,114,.6),10px 0 0 rgba(255,211,114,.6);padding-top:4px;padding-bottom:4px;}
-body.rd .viewer-body .rd-hl-blok mark.hl{background:none;box-shadow:none;}
-body.rd .viewer-body .rd-hl-blok.rd-hl-door{margin-bottom:0 !important;padding-bottom:12px;}
-body.rd .viewer-body ul.rd-hl-blok,body.rd .viewer-body ol.rd-hl-blok{padding-top:6px;padding-bottom:6px;}
-body.rd .rd-citlabel.rd-bij-blok{margin-left:-10px;}
+body.rd .viewer-body mark.hl{background:rgba(255,211,114,.6);box-shadow:0 0 0 3px rgba(255,211,114,.6);border-radius:0;color:#000;}
 body.rd .rd-citlabel{display:table;margin:18px 0 6px -3px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--nw-primair);color:#fff;padding:1px 8px;}
 @media (max-width:760px){body.rd .viewer-body{padding:0 16px 32px;}body.rd .rd-vintro{margin:0 -16px 16px;padding:66px 16px 20px;}body.rd .viewer-body .vacc-body{padding-left:20px;}}
 /* afbeeldingen (beide ontwerpen): in de bronweergave en onder een antwoord; klik = vergroten */
@@ -3673,7 +3665,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 185";
+const APP_VERSION="build 186";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
@@ -7070,16 +7062,10 @@ function rdBronpaneel(body,titel){
     s.innerHTML='<span class="rd-plus" aria-hidden="true"></span>';s.appendChild(t);
     if(s.parentNode.querySelector("mark.hl")){const g=document.createElement("span");g.className="rd-gec";g.textContent="geciteerd";s.appendChild(g);}
   });
-  // markering: volledig geciteerde blokken als één vlak (zie .rd-hl-blok)
-  const tekstVan=el=>el.textContent.replace(/\s+/g," ").trim();
-  const vol=el=>{const m=[...el.querySelectorAll("mark.hl")].map(x=>x.textContent).join("").replace(/\s+/g," ").trim();return m.length&&m.length>=tekstVan(el).length-2;};
-  body.querySelectorAll("p.vp, .rd-stap").forEach(el=>{if(vol(el))el.classList.add("rd-hl-blok");});
-  body.querySelectorAll("ul.vlijst, ol.vlijst").forEach(l=>{const li=[...l.children];if(li.length&&li.every(vol))l.classList.add("rd-hl-blok");});
-  body.querySelectorAll(".rd-hl-blok").forEach(el=>{const n=el.nextElementSibling;if(n&&n.classList.contains("rd-hl-blok"))el.classList.add("rd-hl-door");});
   // label boven het (eerste) gemarkeerde stuk
   const hl=body.querySelector("mark.hl");
   if(hl){const blok=hl.closest("p, li, table, .rd-letop")||hl;const doel=blok.matches("li")?blok.closest("ul, ol"):blok;
-    const lab=document.createElement("span");lab.className="rd-citlabel"+(doel.classList&&doel.classList.contains("rd-hl-blok")?" rd-bij-blok":"");lab.textContent="Geciteerd in het antwoord";
+    const lab=document.createElement("span");lab.className="rd-citlabel";lab.textContent="Geciteerd in het antwoord";
     doel.parentNode.insertBefore(lab,doel);}
 }
 async function openViewer(srcIdx,quote,url,title){
