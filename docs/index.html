@@ -3526,6 +3526,17 @@ function rdKopieMenu(slot,r){
   addEventListener("resize",bijwerken);
   vast.querySelector(".rd-vv-knop").onclick=()=>{if(huidige)conv.scrollTo({top:conv.scrollTop+huidige.getBoundingClientRect().top-conv.getBoundingClientRect().top-12,behavior:"smooth"});};
 }
+// ---- Paasei: Leo knipoogt één keer zodra je de muis op hem zet (redesign) ----
+{
+  const KNIP="assets/leo-wit-knipoog.png";new Image().src=KNIP;   // vooraf laden: geen flits
+  const knipoog=img=>{
+    if(!document.body.classList.contains("rd")||img.dataset.knip)return;
+    const oud=img.getAttribute("src");if(!/leo-wit\.png$/.test(oud))return;
+    img.dataset.knip="1";img.src=KNIP;
+    setTimeout(()=>{img.src=oud;delete img.dataset.knip;},300);
+  };
+  document.querySelectorAll(".brand-logo, .rd-hero img").forEach(img=>img.addEventListener("mouseenter",()=>knipoog(img)));
+}
 // ---- Lokaal model beheren: eerst downloaden, dan pas gebruiken ----
 // Zonder deze knop begon de download pas bij de eerste vraag, en dan sta je met een klant aan
 // de lijn 800 MB te wachten zonder dat je dat had zien aankomen.
@@ -3636,7 +3647,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 177";
+const APP_VERSION="build 178";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);

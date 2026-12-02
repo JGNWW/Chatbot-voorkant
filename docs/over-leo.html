@@ -275,5 +275,12 @@ main{padding:8px var(--zijkant) 24px;}
   <div class="voet"><img src="assets/nww-wereldbol-wit.svg" alt="">NederlandWereldwijd</div>
   <nav class="voet2" aria-label="Over Leo"><a href="over-leo.html">Over Leo</a></nav>
 </footer>
+<script>
+// Paasei: Leo knipoogt één keer zodra je de muis op hem zet.
+(()=>{const KNIP="assets/leo-wit-knipoog.png";new Image().src=KNIP;
+  document.querySelectorAll(".merk img").forEach(img=>img.addEventListener("mouseenter",()=>{
+    if(img.dataset.knip)return;const oud=img.getAttribute("src");img.dataset.knip="1";img.src=KNIP;
+    setTimeout(()=>{img.src=oud;delete img.dataset.knip;},300);}));})();
+</script>
 </body>
 </html>
