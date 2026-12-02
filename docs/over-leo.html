@@ -92,10 +92,6 @@ main{padding:8px var(--zijkant) 24px;}
 .tl .r{flex:1;background:var(--grond);border-left:3px solid var(--oranje);padding:8px 14px;display:flex;justify-content:space-between;gap:10px;font-size:.98rem;}
 .tl .r small{display:block;color:var(--oranje);font-size:.8rem;}
 .tl .r em{font-style:normal;color:var(--primair);font-weight:700;white-space:nowrap;align-self:center;}
-.tabel{border-collapse:collapse;width:100%;font-size:1rem;margin:8px 0 6px;}
-.tabel th{text-align:left;border-bottom:2px solid #000;padding:6px 12px 6px 0;}
-.tabel td{border-bottom:1px solid var(--rand);padding:8px 12px 8px 0;vertical-align:top;}
-.tabel td:first-child{font-weight:700;white-space:nowrap;}
 
 /* voet zoals op de site */
 .voet{background:var(--primair);color:#fff;border-top-right-radius:56px;margin-top:48px;padding:24px var(--zijkant);display:flex;align-items:center;gap:16px;font-size:1.55rem;font-weight:700;}
@@ -117,7 +113,6 @@ main{padding:8px var(--zijkant) 24px;}
   .blok h2{font-size:1.3rem;}
   .voet{font-size:1.2rem;border-top-right-radius:32px;}
   .voet img{width:44px;height:44px;}
-  .tabel td:first-child{white-space:normal;}
 }
 </style>
 </head>
@@ -157,8 +152,6 @@ main{padding:8px var(--zijkant) 24px;}
     <li><a href="#kopieren"><svg class="rondpijl"><use href="#i-rondpijl"/></svg><span>Kopiëren en eenvoudiger maken</span></a></li>
     <li><a href="#luisteren"><svg class="rondpijl"><use href="#i-rondpijl"/></svg><span>Luistermodus</span></a></li>
     <li><a href="#feedback"><svg class="rondpijl"><use href="#i-rondpijl"/></svg><span>Feedback geven</span></a></li>
-    <li><a href="#instellingen"><svg class="rondpijl"><use href="#i-rondpijl"/></svg><span>Instellingen</span></a></li>
-    <li><a href="#privacy"><svg class="rondpijl"><use href="#i-rondpijl"/></svg><span>Privacy en gegevens</span></a></li>
   </ul>
 
   <section class="blok" id="wat">
@@ -275,38 +268,12 @@ main{padding:8px var(--zijkant) 24px;}
     </ul>
   </section>
 
-  <section class="blok" id="instellingen">
-    <h2><span class="nr">10</span> Instellingen</h2>
-    <p>Klik rechtsboven op <em>Instellingen</em>. Je ziet daar onder andere:</p>
-    <table class="tabel">
-      <thead><tr><th>Instelling</th><th>Wat het doet</th></tr></thead>
-      <tbody>
-        <tr><td>AI-dienst en model</td><td>Kies welke AI Leo gebruikt om de juiste passages te kiezen, bijvoorbeeld Google Gemini, Mistral of een model dat helemaal in je browser draait. Voor de meeste diensten heb je een sleutel nodig; de link <em>sleutel ophalen</em> brengt je naar de juiste plek.</td></tr>
-        <tr><td>Demomodus</td><td>De veelgestelde vragen op het startscherm krijgen een vooraf opgenomen antwoord. Zo kun je Leo laten zien zonder AI-dienst.</td></tr>
-        <tr><td>Volledig generatief antwoord</td><td>Leo schrijft zelf een antwoord op basis van de gevonden passages, in plaats van ze letterlijk te tonen. De nummers wijzen nog steeds naar de bron.</td></tr>
-        <tr><td>Al schrijvend tonen</td><td>Bij een generatief antwoord verschijnt de tekst zin voor zin.</td></tr>
-        <tr><td>Spraakmodel</td><td>Kies het model voor de luistermodus. Een groter model verstaat beter, maar is een grotere eenmalige download.</td></tr>
-        <tr><td>Redesign</td><td>Het nieuwe ontwerp in de rijkshuisstijl. Uitvinken toont het oude ontwerp.</td></tr>
-        <tr><td>Build-nummer</td><td>Laat zien welke versie je hebt. Zie je een ouder nummer dan je collega? Ververs de pagina met Ctrl+F5.</td></tr>
-      </tbody>
-    </table>
-  </section>
 
-  <section class="blok" id="privacy">
-    <h2><span class="nr">11</span> Privacy en gegevens</h2>
-    <ul>
-      <li><strong>Geen gespreksgeschiedenis.</strong> Leo bewaart gesprekken niet. Na <em>Nieuw gesprek</em> of het sluiten van de pagina zijn ze weg.</li>
-      <li><strong>Vragen naar de AI-dienst.</strong> Gebruik je een AI-dienst, dan gaan de vraag en de gevonden passages naar die dienst. In de demomodus en met een model in je browser gaat er niets naar buiten.</li>
-      <li><strong>Spraak.</strong> Het spraakmodel draait in je browser: er gaat geen geluid naar buiten. De verstane tekst gaat wel naar de AI-dienst om er een vraag van te maken.</li>
-      <li><strong>Sleutels en feedback</strong> worden alleen in je eigen browser bewaard.</li>
-    </ul>
-    <div class="tip let"><svg class="ic"><use href="#i-let"/></svg><div>Noem geen namen, BSN's of andere persoonsgegevens van de burger in je vraag. Leo heeft ze niet nodig om het antwoord te vinden.</div></div>
-  </section>
 </main>
 
 <footer>
   <div class="voet"><img src="assets/nww-wereldbol-wit.svg" alt="">NederlandWereldwijd</div>
-  <nav class="voet2" aria-label="Over Leo"><a href="over-leo.html">Over Leo</a><a href="over-leo.html#functies">Alle functies</a></nav>
+  <nav class="voet2" aria-label="Over Leo"><a href="over-leo.html">Over Leo</a></nav>
 </footer>
 </body>
 </html>
