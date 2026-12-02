@@ -741,6 +741,54 @@ body.rd .rd-bron.intern{color:var(--nw-oranje-tekst);cursor:default;}
 body.rd .rd-bron.intern .rd-rondpijl{color:var(--nw-oranje-tekst);}
 /* meettijden onder het antwoord alleen als "meettijden tonen" aan staat */
 body.rd:not(.toon-tijden) .meting{display:none;}
+/* bronpaneel (redesign): geen balk, alleen "Live pagina" en sluiten rechtsboven; vaste ruimte voor de
+   schuifbalk, zodat de tekst niet verspringt als een uitklapper open of dicht gaat */
+body.rd .viewer{border-left:0;box-shadow:-8px 0 30px rgba(21,66,115,.2);}
+body.rd.viewer-active .viewer,body.rd .viewer-inner{width:min(600px,100vw);}
+body.rd .viewer-inner{position:relative;}
+body.rd .viewer-head{position:absolute;top:14px;right:16px;z-index:2;padding:0;background:none;border:0;backdrop-filter:none;gap:8px;}
+body.rd .viewer-title{display:none;}
+body.rd .viewer-open,body.rd .viewer-close{display:inline-flex;align-items:center;justify-content:center;height:40px;border:1.5px solid var(--nw-primair);border-radius:3px;background:#fff;color:var(--nw-primair);font-size:.92rem;font-weight:700;}
+body.rd .viewer-open{padding:0 14px;}
+body.rd .viewer-close{width:40px;font-size:1.05rem;}
+body.rd .viewer-open:hover,body.rd .viewer-close:hover{background:var(--nw-primair);color:#fff;border-color:var(--nw-primair);}
+body.rd .viewer-body{padding:0 28px 40px;font-size:17px;line-height:1.6;color:#000;scrollbar-gutter:stable;overflow-wrap:break-word;}
+body.rd .viewer-note{margin:70px 0 0;color:var(--nw-oranje-tekst);font-style:normal;}
+body.rd .rd-vintro{background:var(--nw-grond);margin:0 -28px 18px;padding:70px 28px 22px;}
+body.rd .rd-vintro h1{margin:0 0 10px;font-size:1.55rem;line-height:1.25;font-weight:400;}
+body.rd .rd-vintro .vp{margin:0;}
+body.rd .viewer-body .vp{margin:0 0 12px;line-height:1.6;}
+body.rd .viewer-body .vh,body.rd .viewer-body .vh3{color:#000;}
+body.rd .viewer-body .vh1{font-size:1.4rem;font-weight:400;}
+body.rd .viewer-body .vh2{font-size:1.3rem;font-weight:700;border:0;padding:0;margin:28px 0 8px;}
+body.rd .viewer-body a.vlink{color:var(--nw-primair);text-decoration-thickness:1px;text-underline-offset:4px;}
+body.rd .viewer-body .vlijst li::marker{color:var(--nw-primair);}
+body.rd .viewer-body .vtabel th{color:#000;border-bottom:2px solid #000;}
+body.rd .rd-stap{font-weight:700;font-style:italic;margin:16px 0 4px !important;}
+body.rd .rd-letop{border-left:4px solid var(--nw-primair);padding:2px 0 2px 18px;margin:16px 0 18px;}
+body.rd .rd-letop>b{display:block;margin-bottom:2px;}
+body.rd .rd-letop>.vp:last-child,body.rd .rd-letop>.vlijst:last-child{margin-bottom:0;}
+/* uitklappers zoals op de site: kort blauw lijntje, blauw plus/min, vette titel die niet van vorm verandert */
+body.rd .viewer-body details.vacc{border:0;position:relative;padding:14px 0;}
+body.rd .viewer-body details.vacc::before{content:"";position:absolute;left:0;top:0;width:100px;border-top:1px solid var(--nw-primair);}
+body.rd .viewer-body summary.vh3{display:flex;gap:14px;align-items:flex-start;padding:0;font-size:1.08rem;font-weight:700;line-height:1.4;color:#000;}
+body.rd .viewer-body summary.vh3::before{display:none;}
+body.rd .viewer-body summary.vh3:hover{color:#000;}
+body.rd .viewer-body summary.vh3:hover .rd-vt{text-decoration:underline;text-underline-offset:4px;}
+body.rd .viewer-body summary.vh3:focus-visible{outline:none;}
+body.rd .viewer-body summary.vh3:focus-visible .rd-vt{background:var(--nw-focus);box-shadow:0 2px 0 #000;}
+body.rd .rd-plus{flex:0 0 18px;height:18px;margin-top:3px;position:relative;color:var(--nw-primair);}
+body.rd .rd-plus::before,body.rd .rd-plus::after{content:"";position:absolute;background:currentColor;}
+body.rd .rd-plus::before{left:1px;right:1px;top:7.5px;height:3px;}
+body.rd .rd-plus::after{top:1px;bottom:1px;left:7.5px;width:3px;}
+body.rd details[open]>summary .rd-plus::after{visibility:hidden;}
+body.rd .rd-vt{flex:1;min-width:0;}
+body.rd .rd-gec{flex:0 0 auto;align-self:center;font-size:.78rem;font-weight:700;background:var(--nw-focus);border-radius:2px;padding:1px 8px;}
+body.rd .viewer-body .vacc-body{padding:14px 0 6px 32px;}
+/* het citaat: het geel van de site, met een label erboven */
+body.rd .viewer-body mark.hl{background:rgba(255,211,114,.6);box-shadow:0 0 0 3px rgba(255,211,114,.6);border-radius:0;color:#000;}
+body.rd .rd-citlabel{display:table;margin:18px 0 6px -3px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#000;color:#fff;padding:1px 8px;}
+@media (max-width:760px){body.rd .viewer-body{padding:0 16px 32px;}body.rd .rd-vintro{margin:0 -16px 16px;padding:66px 16px 20px;}body.rd .viewer-body .vacc-body{padding-left:20px;}}
 /* ingeklapte eerdere vragen: één regel, klik om het antwoord te tonen */
 body.rd .turn.rd-dicht .row.bot{display:none;}
 body.rd .turn.rd-dicht .row.user,body.rd .turn.rd-open .row.user{cursor:pointer;}
@@ -3268,7 +3316,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 175";
+const APP_VERSION="build 176";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
@@ -6626,6 +6674,40 @@ function textFragmentUrl(url,quote,headings){
   const frag=w.length<=10?enc(q):enc(w.slice(0,6).join(" "))+","+enc(w.slice(-6).join(" "));
   return url+"#:~:text="+frag;
 }
+// Redesign van het bronpaneel: zoals een pagina op nederlandwereldwijd.nl. Titel en inleiding op
+// lichtblauw, uitklappers met een blauw plus/min, "Let op" in een blok met blauwe streep, "Stap 1:"
+// vet en cursief, en een label boven het citaat. Alleen in de redesign; het oude paneel blijft zoals het was.
+function rdBronpaneel(body,titel){
+  if(!document.body.classList.contains("rd"))return;
+  const kind=[...body.children];
+  // inleiding: paginatitel + de eerste alinea (als de pagina daarmee begint)
+  const intro=document.createElement("div");intro.className="rd-vintro";
+  const h=document.createElement("h1");h.textContent=titel||"";intro.appendChild(h);
+  const eerste=kind.find(el=>!el.classList.contains("viewer-note"));
+  if(eerste&&eerste.matches("p.vp")&&!/^let op:?$/i.test(eerste.textContent.trim()))intro.appendChild(eerste);
+  body.insertBefore(intro,body.firstChild);
+  // "Stap 1: …" als stapkop
+  body.querySelectorAll("p.vp").forEach(el=>{if(/^stap \d+\s*:/i.test(el.textContent.trim()))el.classList.add("rd-stap");});
+  // "Let op:" als losse regel: samen met de alinea's erna in een blok, tot de volgende stap, kop of "Let op"
+  body.querySelectorAll("p.vp").forEach(el=>{
+    const tekst=el.textContent.trim();if(!/^let op:?$/i.test(tekst)||!el.parentNode)return;
+    const blok=document.createElement("div");blok.className="rd-letop";
+    const label=document.createElement("b");label.textContent="Let op:";blok.appendChild(label);
+    let n=el.nextElementSibling;el.replaceWith(blok);
+    while(n&&n.matches("p.vp:not(.rd-stap), ul.vlijst, ol.vlijst")&&!/^let op:?$/i.test(n.textContent.trim())){const volg=n.nextElementSibling;blok.appendChild(n);n=volg;}
+  });
+  // uitklappers: plus/min ervoor, en "geciteerd" als het citaat erin staat
+  body.querySelectorAll("details.vacc>summary").forEach(s=>{
+    const t=document.createElement("span");t.className="rd-vt";while(s.firstChild)t.appendChild(s.firstChild);
+    s.innerHTML='<span class="rd-plus" aria-hidden="true"></span>';s.appendChild(t);
+    if(s.parentNode.querySelector("mark.hl")){const g=document.createElement("span");g.className="rd-gec";g.textContent="geciteerd";s.appendChild(g);}
+  });
+  // label boven het (eerste) gemarkeerde stuk
+  const hl=body.querySelector("mark.hl");
+  if(hl){const blok=hl.closest("p, li, table, .rd-letop")||hl;const doel=blok.matches("li")?blok.closest("ul, ol"):blok;
+    const lab=document.createElement("span");lab.className="rd-citlabel";lab.textContent="Geciteerd in het antwoord";
+    doel.parentNode.insertBefore(lab,doel);}
+}
 async function openViewer(srcIdx,quote,url,title){
   await tekstKlaar();
   const page=Number.isInteger(srcIdx)?CORPUS[srcIdx]:null;
@@ -6634,6 +6716,7 @@ async function openViewer(srcIdx,quote,url,title){
   viewerTitle.textContent=title||(page&&page.title)||"Bronpagina";
   viewerOpen.href=textFragmentUrl(url||(page&&page.url),quote,page&&page.headings);
   viewerBody.innerHTML=(built.found?"":'<div class="viewer-note">Dit citaat kon niet exact op de pagina worden gemarkeerd; hieronder staat de volledige paginatekst.</div>')+built.html;
+  rdBronpaneel(viewerBody,(page&&cleanTitle(page.title))||title||"");
   viewerLastFocus=document.activeElement;
   document.body.classList.add("viewer-active");viewerEl.setAttribute("aria-hidden","false");viewerBackdrop.hidden=false;
   // Scroll ALLEEN de viewer-body naar het citaat (niet het hele document — dat veroorzaakte reflow).
