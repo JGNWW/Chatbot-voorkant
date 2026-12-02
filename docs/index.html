@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Leo (voorlichter assistent) — NederlandWereldwijd (testomgeving)</title>
-<!-- Tabbladpictogram: Leo op een donkerblauw vlak. De hond is uit het logo geknipt en vult het
-     vierkant; op een witte cirkel bleef er bij 16 px te weinig van over om nog iets te zien, en
-     een doorzichtige achtergrond verdwijnt juist op een lichte tabbalk. -->
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
-<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png" />
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<!-- Tabbladpictogram: Leo zoals in de app (witte cirkel, wereldbol op de pet), met een dun
+     hemelblauw randje zodat de cirkel ook op een lichte tabbalk zichtbaar blijft. Op de kleinste
+     formaten vult de leeuw de cirkel iets meer. ?v=2: anders blijft het oude pictogram in de cache. -->
+<link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png" />
+<link rel="icon" href="assets/favicon-16.png?v=2" sizes="16x16" type="image/png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
 <!-- Meerdere processorkernen gebruiken (WebAssembly-modus) vereist SharedArrayBuffer, en dat
      staat de browser alleen toe op een "cross-origin isolated" pagina: met de headers
      Cross-Origin-Opener-Policy en Cross-Origin-Embedder-Policy. GitHub Pages kan geen headers
@@ -662,11 +662,11 @@ body.rd .turn:last-child::before{background:var(--nw-primair);color:#fff;}
 body.rd .turn:not(:last-child)::after{content:"";position:absolute;left:16px;top:40px;bottom:-26px;width:2px;background:var(--nw-rand);}
 body.rd .row.user{justify-content:flex-start;align-items:flex-start;margin-bottom:22px;}
 body.rd .vraagblok{align-items:flex-start;max-width:100%;}
-body.rd .bubble.vraag{background:none;color:#000;font-weight:400;font-size:1.6rem;line-height:1.25;padding:0 0 2px 26px;border-left:3px solid var(--nw-oranje);border-radius:0;max-width:100%;}
+body.rd .bubble.vraag{background:none;color:#000;font-weight:400;font-size:1.6rem;line-height:1.25;padding:0 0 2px 33px;border-left:3px solid var(--nw-oranje);border-radius:0;max-width:100%;}
 body.rd .bubble.vraag::before{content:"Vraag van de klant";display:block;color:var(--nw-oranje);font-size:1.05rem;line-height:1.4;margin-bottom:2px;}
 body.rd .turn+.turn .bubble.vraag::before{content:"Vervolgvraag";}
 body.rd .vraagblok:has(.gesproken) .bubble.vraag::before{content:"Gehoord in het gesprek";}
-body.rd .gesproken,body.rd .via-pagina{text-align:left;margin:6px 0 0 29px;font-size:.85rem;color:var(--nw-grijs);}
+body.rd .gesproken,body.rd .via-pagina{text-align:left;margin:6px 0 0 36px;font-size:.85rem;color:var(--nw-grijs);}
 body.rd .vraag-aanpassen{order:2;margin:20px 0 0 10px;border-radius:3px;}
 body.rd .row.bot .avatar{display:none;}
 body.rd .row.bot .slot{flex:1;min-width:0;}
@@ -739,7 +739,7 @@ body.rd .slot .bubble .bronvak,body.rd .slot .bubble .bronrooster{display:none;}
 body.rd .rd-bronnen{display:block;margin-top:26px;border-top:1px solid var(--nw-grijs);padding-top:22px;}
 body.rd .rd-sectiekop{margin:0 0 14px;font-size:.9rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#000;}
 body.rd .rd-bronnen ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;}
-body.rd .rd-bron{display:inline-flex;align-items:flex-start;gap:12px;background:none;border:0;padding:0;font:inherit;text-align:left;color:var(--nw-primair);cursor:pointer;}
+body.rd .rd-bron{display:inline-flex;align-items:flex-start;gap:10px;background:none;border:0;padding:0;font:inherit;text-align:left;color:var(--nw-primair);cursor:pointer;}
 body.rd .rd-rondpijl{flex:0 0 26px;margin-top:-1px;color:var(--nw-primair);}
 body.rd .rd-bron-titel{display:block;font-size:1.05rem;line-height:1.4;}
 body.rd button.rd-bron:hover .rd-bron-titel{text-decoration:underline;text-underline-offset:4px;}
@@ -966,9 +966,9 @@ body.rd .viewer-close{border-radius:3px;}
   body.rd .turn{padding-left:0;}
   body.rd .turn::before,body.rd .turn::after{display:none;}
   body.rd:not(.is-welcome) .composer-inner{margin-left:0;}
-  body.rd .bubble.vraag{font-size:1.3rem;padding-left:16px;}
+  body.rd .bubble.vraag{font-size:1.3rem;padding-left:19px;}
   body.rd .bubble.antwoord{padding:18px 16px;}
-  body.rd .gesproken,body.rd .via-pagina{margin-left:19px;}
+  body.rd .gesproken,body.rd .via-pagina{margin-left:22px;}
   body.rd .rd-voet{font-size:1.2rem;}
   .rd-voet img{width:44px;height:44px;}
   body.rd.spraak-aan .composer-pill{flex-wrap:wrap;padding:10px;}
@@ -3665,7 +3665,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 183";
+const APP_VERSION="build 184";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
