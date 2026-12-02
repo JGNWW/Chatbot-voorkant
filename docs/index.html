@@ -599,6 +599,9 @@ body.rd a{color:var(--nw-primair);}
 body.rd .chat-topbar{background:var(--nw-primair);color:#fff;border:0;min-height:84px;gap:16px;
   padding:12px var(--nw-zijkant);border-bottom-right-radius:56px;}
 body.rd .brand-logo{width:56px;height:56px;flex:0 0 56px;border:0;box-shadow:0 0 0 3px rgba(255,255,255,.35);}
+/* Leo (56 px) schuift 11 px naar links: zo staat zijn midden recht boven het midden van de
+   tijdlijnnummers (34 px). Op mobiel zijn die nummers er niet, dus daar niet. */
+@media (min-width:761px){body.rd .chat-topbar{padding-left:calc(var(--nw-zijkant) - 11px);}}
 body.rd .brand-text h1{color:#fff;font-size:1.35rem;font-weight:700;}
 body.rd .rd-tag{font-weight:400;}
 body.rd .brand-sub,body.rd .brand-text p{display:none;}
@@ -3647,7 +3650,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 181";
+const APP_VERSION="build 182";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
