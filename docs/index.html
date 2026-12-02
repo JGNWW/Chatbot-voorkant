@@ -726,6 +726,19 @@ body.rd .fb-btn.sel-down{background:#d52b1e;color:#fff;}
 body.rd .fb-panel,body.rd .b1-panel{border-radius:0;}
 body.rd .fbp-ok{border-radius:3px;background:var(--nw-primair);}
 
+/* bronnen: één lijst onder het antwoord in plaats van tegels onder elke passage */
+.rd-bronnen{display:none;}
+body.rd .slot .bubble .bronvak,body.rd .slot .bubble .bronrooster{display:none;}
+body.rd .rd-bronnen{display:block;margin-top:26px;border-top:1px solid var(--nw-grijs);padding-top:22px;}
+body.rd .rd-sectiekop{margin:0 0 14px;font-size:.9rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#000;}
+body.rd .rd-bronnen ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;}
+body.rd .rd-bron{display:inline-flex;align-items:flex-start;gap:12px;background:none;border:0;padding:0;font:inherit;text-align:left;color:var(--nw-primair);cursor:pointer;}
+body.rd .rd-rondpijl{flex:0 0 26px;margin-top:-1px;color:var(--nw-primair);}
+body.rd .rd-bron-titel{display:block;font-size:1.05rem;line-height:1.4;}
+body.rd button.rd-bron:hover .rd-bron-titel{text-decoration:underline;text-underline-offset:4px;}
+body.rd .rd-bron-meta{display:block;font-size:.85rem;color:var(--nw-grijs-donker);margin-top:2px;}
+body.rd .rd-bron.intern{color:var(--nw-oranje-tekst);cursor:default;}
+body.rd .rd-bron.intern .rd-rondpijl{color:var(--nw-oranje-tekst);}
 /* ingeklapte eerdere vragen: één regel, klik om het antwoord te tonen */
 body.rd .turn.rd-dicht .row.bot{display:none;}
 body.rd .turn.rd-dicht .row.user,body.rd .turn.rd-open .row.user{cursor:pointer;}
@@ -3102,6 +3115,38 @@ function loadKey(){keyInput.value=localStorage.getItem("apikey_"+provSel.value)|
     const dicht=a.classList.toggle("rd-dicht");a.classList.toggle("rd-open",!dicht);
   });
 }
+// Redesign: de bronnen staan niet meer als tegel onder elke passage, maar samen in één lijst
+// "Bronnen" onder het antwoord, zoals op nederlandwereldwijd.nl. Passages uit dezelfde pagina
+// vormen één regel; een klik opent dezelfde bronweergave als het nummer. Interne bronnen in oranje
+// en niet aanklikbaar (nog niet te openen in deze testomgeving). In het oude ontwerp is de lijst
+// verborgen en staan de tegels er gewoon.
+const RD_RONDPIJL='<svg class="rd-rondpijl" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="currentColor"/><path fill="#fff" d="M14.2 7.6 13 8.8l3.3 3.3H6v1.8h10.3L13 17.2l1.2 1.2 5.4-5.4z"/></svg>';
+function rdBronnenLijst(slot,openCite){
+  const groepen=[],per=new Map();
+  slot.querySelectorAll(".bubble.antwoord .src-card").forEach(card=>{
+    const intern=card.classList.contains("intern-tegel");
+    const titel=(card.querySelector(".src-title")||{}).textContent||"Bron";
+    const sleutel=(intern?"i:":"o:")+titel;
+    let g=per.get(sleutel);
+    if(!g){g={intern,titel,nrs:[],ci:card.getAttribute("data-ci"),pad:""};per.set(sleutel,g);groepen.push(g);}
+    const nr=((card.querySelector(".src-badge")||{}).textContent||"").trim();
+    if(nr&&!g.nrs.includes(nr))g.nrs.push(nr);
+    const kaart=card.nextElementSibling,sp=kaart&&kaart.querySelector&&kaart.querySelector(".sectiepad");
+    if(!g.pad&&sp)g.pad=[...sp.querySelectorAll("span")].map(s=>s.textContent).join(" › ");
+  });
+  if(!groepen.length)return;
+  const rij=g=>{
+    const meta=[g.nrs.join(", "),g.intern?"interne bron":g.pad].filter(Boolean).join(" · ");
+    const binnen=`${RD_RONDPIJL}<span><span class="rd-bron-titel">${escapeHtml(g.titel)}</span>${meta?`<span class="rd-bron-meta">${escapeHtml(meta)}</span>`:""}</span>`;
+    return g.intern
+      ?`<li><span class="rd-bron intern" title="Interne bron — nog niet te openen in deze testomgeving">${binnen}</span></li>`
+      :`<li><button type="button" class="rd-bron" data-ci="${g.ci}" title="Bekijk deze bron">${binnen}</button></li>`;
+  };
+  const sec=document.createElement("section");sec.className="rd-bronnen";sec.setAttribute("aria-label","Bronnen");
+  sec.innerHTML=`<h2 class="rd-sectiekop">Bronnen</h2><ul>${groepen.map(rij).join("")}</ul>`;
+  slot.appendChild(sec);
+  sec.querySelectorAll("button.rd-bron").forEach(b=>b.onclick=()=>openCite(b));
+}
 // ---- Lokaal model beheren: eerst downloaden, dan pas gebruiken ----
 // Zonder deze knop begon de download pas bij de eerste vraag, en dan sta je met een klant aan
 // de lijn 800 MB te wachten zonder dat je dat had zien aankomen.
@@ -3208,7 +3253,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 172";
+const APP_VERSION="build 173";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
 
@@ -6408,6 +6453,7 @@ function renderResult(turn,r,voorlopig){
     el.onclick=e=>{if(e.target.closest(".copy-cite")||e.target.closest("a"))return;openCite(el);};
     el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&el.classList.contains("src-card")){e.preventDefault();openCite(el);}};
   });
+  rdBronnenLijst(slot,openCite);
   const ca=slot.querySelector(".copy-answer");if(ca)ca.onclick=()=>copyText(answerPlainText(r),ca);
   const sa=slot.querySelector(".simpel-answer");if(sa)sa.onclick=()=>toonSimpel(r,sa);
   const up=slot.querySelector(".fb-up"),dn=slot.querySelector(".fb-down");
