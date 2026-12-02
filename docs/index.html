@@ -789,6 +789,106 @@ body.rd .viewer-body .vacc-body{padding:14px 0 6px 32px;}
 body.rd .viewer-body mark.hl{background:rgba(255,211,114,.6);box-shadow:0 0 0 3px rgba(255,211,114,.6);border-radius:0;color:#000;}
 body.rd .rd-citlabel{display:table;margin:18px 0 6px -3px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#000;color:#fff;padding:1px 8px;}
 @media (max-width:760px){body.rd .viewer-body{padding:0 16px 32px;}body.rd .rd-vintro{margin:0 -16px 16px;padding:66px 16px 20px;}body.rd .viewer-body .vacc-body{padding-left:20px;}}
+/* afbeeldingen (beide ontwerpen): in de bronweergave en onder een antwoord; klik = vergroten */
+.vfig{margin:14px 0 16px;}
+.vfig[hidden]{display:none;}
+.vfig-knop{display:block;padding:0;border:1px solid var(--rand);background:#fff;cursor:zoom-in;max-width:100%;}
+.vfig-knop img{display:block;max-width:100%;height:auto;}
+.vfig figcaption{font-size:.82rem;color:var(--ink-licht);margin-top:6px;line-height:1.4;}
+.ant-beelden{margin:12px 0 4px;}
+.ant-beelden .vfig{max-width:560px;}
+.beeld-groot{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:24px;}
+.beeld-groot[hidden]{display:none;}
+.bg-vak{background:#fff;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;}
+.bg-vak img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;display:block;margin:auto;}
+.bg-voet{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 16px;font-size:.9rem;}
+.bg-alt{flex:1;min-width:160px;}
+.bg-sluit{border:1.5px solid var(--rijk-licht);background:#fff;color:var(--rijk-blauw);border-radius:6px;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer;}
+body.rd .vfig-knop{border-color:var(--nw-lijn);}
+body.rd .vfig figcaption{color:var(--nw-grijs-donker);}
+body.rd .bg-vak{border-left:6px solid var(--nw-primair);}
+body.rd .bg-sluit{border-radius:3px;border-color:var(--nw-primair);color:var(--nw-primair);font-weight:700;}
+body.rd .bg-open{color:var(--nw-primair);}
+
+/* zoekvoortgang als stappenlijst (redesign) */
+.rd-stappen,.rd-skelet{display:none;}
+body.rd .loading:has(.rd-stappen) .shimmer{display:none;}
+body.rd .loading{font-style:normal;color:#000;margin:0;}
+body.rd .rd-stappen{display:grid;gap:8px;list-style:none;margin:0 0 14px;padding:0;}
+body.rd .rd-stappen li{display:flex;align-items:center;gap:12px;font-size:1rem;color:var(--nw-grijs);}
+body.rd .rd-bol{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid var(--nw-rand);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;}
+body.rd .rd-stappen li.klaar{color:#000;}
+body.rd .rd-stappen li.klaar .rd-bol{background:var(--nw-primair);border-color:var(--nw-primair);}
+body.rd .rd-stappen li.klaar .rd-bol::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg);}
+body.rd .rd-stappen li.bezig{color:#000;font-weight:700;}
+body.rd .rd-stappen li.bezig .rd-bol{border-color:var(--nw-primair);border-right-color:transparent;animation:rddraai 1s linear infinite;}
+body.rd .rd-stap-tijd{margin-left:auto;font-size:.82rem;color:var(--nw-grijs);font-weight:400;font-variant-numeric:tabular-nums;}
+body.rd .rd-stap-extra{font-weight:400;color:var(--nw-grijs);}
+@keyframes rddraai{to{transform:rotate(360deg);}}
+body.rd .rd-skelet{display:grid;gap:9px;}
+body.rd .rd-skelet i{display:block;height:12px;background:linear-gradient(90deg,var(--nw-lijn),#f4f7f8,var(--nw-lijn));background-size:300% 100%;animation:rdglim 1.3s linear infinite;}
+body.rd .rd-skelet i:nth-child(1){width:92%;}body.rd .rd-skelet i:nth-child(2){width:78%;}body.rd .rd-skelet i:nth-child(3){width:44%;}
+@keyframes rdglim{from{background-position:100% 0;}to{background-position:-100% 0;}}
+@media (prefers-reduced-motion:reduce){body.rd .rd-stappen li.bezig .rd-bol,body.rd .rd-skelet i{animation:none;}}
+
+/* bronkaartje bij een nummer (redesign) */
+.rd-tip{position:fixed;z-index:80;background:#fff;border:1px solid var(--nw-rand,#bdc6c9);box-shadow:0 10px 26px rgba(21,66,115,.18);padding:10px 12px;font-size:.88rem;line-height:1.4;pointer-events:none;}
+.rd-tip[hidden]{display:none;}
+.rd-tip b{display:block;font-size:.95rem;}
+.rd-tip span{display:block;color:var(--nw-grijs,#5e6568);margin-top:2px;}
+.rd-tip em{display:block;font-style:normal;color:var(--nw-primair,#007bc7);font-size:.8rem;margin-top:6px;}
+
+/* kopiëren voor e-mail of WhatsApp, in plaats van "Simpelere taal" (redesign) */
+body.rd .simpel-answer{display:none;}
+.rd-kopie{position:relative;}
+body.rd .rd-kopie{display:inline-flex;}
+body.rd .rd-kopie-menu{position:absolute;left:0;bottom:calc(100% + 6px);z-index:30;width:min(360px,80vw);background:#fff;border:1px solid var(--nw-rand);box-shadow:0 10px 26px rgba(21,66,115,.18);}
+body.rd .rd-kopie-menu[hidden]{display:none;}
+body.rd .rd-kopie-menu button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--nw-lijn);background:#fff;padding:10px 14px;font:inherit;cursor:pointer;color:#000;}
+body.rd .rd-kopie-menu button:last-child{border-bottom:0;}
+body.rd .rd-kopie-menu button:hover,body.rd .rd-kopie-menu button:focus-visible{background:var(--nw-grond);}
+body.rd .rd-kopie-menu b{display:block;color:var(--nw-primair);}
+body.rd .rd-kopie-menu small{display:block;color:var(--nw-grijs);font-size:.82rem;}
+body.rd .rd-kopie-vb{display:block;margin-top:6px;font-size:.8rem;color:var(--nw-grijs-donker);white-space:pre-wrap;border-left:3px solid var(--nw-lichtblauw);padding-left:8px;max-height:7.5em;overflow:hidden;}
+
+/* instellingen als paneel van rechts met tabbladen (redesign) */
+body.rd .keybar{position:fixed;top:0;right:0;bottom:0;z-index:62;width:min(420px,100vw);display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px;
+  padding:0 22px 24px;overflow-y:auto;background:#fff;border:0;box-shadow:-8px 0 30px rgba(21,66,115,.22);}
+body.rd .keybar.hidden{display:none;}
+body.rd .keybar>*{order:5;}
+body.rd .keybar:not([data-rdtab="ai"])>[data-rdtab="ai"],body.rd .keybar:not([data-rdtab="weergave"])>[data-rdtab="weergave"],
+body.rd .keybar:not([data-rdtab="spraak"])>[data-rdtab="spraak"],body.rd .keybar:not([data-rdtab="gev"])>[data-rdtab="gev"]{display:none !important;}
+body.rd .rd-inst-kop{order:1;display:flex;align-items:center;position:sticky;top:0;background:#fff;padding:18px 0 4px;z-index:1;}
+body.rd .rd-inst-kop h2{margin:0;flex:1;font-size:1.3rem;}
+body.rd .rd-inst-sluit{width:40px;height:40px;border:1.5px solid var(--nw-primair);background:#fff;color:var(--nw-primair);border-radius:3px;font-size:1.05rem;font-weight:700;cursor:pointer;}
+body.rd .rd-inst-sluit:hover{background:var(--nw-primair);color:#fff;}
+body.rd .keybar>[data-rdtab="status"]{order:2;width:auto !important;display:inline-flex;align-items:center;gap:6px;font-size:.8rem;opacity:1;color:var(--nw-grijs-donker);background:var(--nw-grond);border-radius:999px;padding:2px 12px;align-self:flex-start;}
+body.rd .keybar>[data-rdtab="status"]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--nw-primair);}
+body.rd .keybar>[data-rdtab="status"]:empty{display:none;}
+body.rd .rd-inst-tabs{order:3;display:flex;gap:2px;border-bottom:2px solid var(--nw-lijn);margin:4px 0 6px;}
+body.rd .rd-inst-tabs button{border:0;background:none;padding:8px 10px;margin-bottom:-2px;border-bottom:3px solid transparent;font:inherit;font-size:.92rem;font-weight:700;color:var(--nw-grijs-donker);cursor:pointer;}
+body.rd .rd-inst-tabs button[aria-selected="true"]{color:var(--nw-primair);border-bottom-color:var(--nw-primair);}
+body.rd .keybar select,body.rd .keybar input:not([type="checkbox"]):not([type="file"]){width:100%;min-width:0;flex:none;}
+body.rd .keybar .status{width:auto;}
+body.rd .keybar>label.spraak-optie{display:grid;grid-template-columns:20px 1fr;gap:2px 10px;align-items:start;font-size:.95rem;color:#000;cursor:pointer;}
+body.rd .keybar>label.spraak-optie input[type="checkbox"]{margin-top:3px;}
+body.rd .keybar>label.spraak-optie select{grid-column:1/-1;margin-top:4px;}
+body.rd .rd-uitleg{grid-column:2;font-size:.82rem;color:var(--nw-grijs);font-weight:400;line-height:1.35;}
+body.rd .keybar>label.spraak-optie:has(select){display:block;font-weight:700;}
+body.rd .keybar a,body.rd .fb-export{font-size:.92rem;}
+body.rd .rd-inst-dim{display:none;}
+body.rd .keybar:not(.hidden)+.rd-inst-dim{display:block;position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.3);}
+
+/* de vraag blijft in beeld bij scrollen (redesign) */
+.rd-vastevraag{display:none;}
+body.rd .chat{position:relative;}
+body.rd .rd-vastevraag{display:flex;position:absolute;z-index:8;left:calc(var(--nw-zijkant) + 56px);right:var(--nw-zijkant);align-items:center;gap:12px;
+  background:#fff;border-left:3px solid var(--nw-oranje);box-shadow:0 6px 16px rgba(21,66,115,.12);padding:8px 14px;font-size:.95rem;}
+body.rd .rd-vastevraag[hidden]{display:none;}
+body.rd .rd-vv-nr{color:var(--nw-oranje);white-space:nowrap;font-size:.88rem;}
+body.rd .rd-vv-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+body.rd .rd-vv-knop{border:0;background:none;color:var(--nw-primair);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;}
+@media (max-width:760px){body.rd .rd-vastevraag{left:var(--nw-zijkant);}body.rd .rd-vv-knop{font-size:0;}body.rd .rd-vv-knop::before{content:"↑";font-size:1.1rem;}}
 /* ingeklapte eerdere vragen: één regel, klik om het antwoord te tonen */
 body.rd .turn.rd-dicht .row.bot{display:none;}
 body.rd .turn.rd-dicht .row.user,body.rd .turn.rd-open .row.user{cursor:pointer;}
@@ -1991,7 +2091,7 @@ function startTekstDownload(){
     const zwaar=await t.json();
     if(zwaar.length!==CORPUS.length)throw new Error("corpus_text hoort niet bij corpus_lite");
     for(let i=0;i<CORPUS.length;i++){
-      CORPUS[i].text=zwaar[i].text;CORPUS[i].links=zwaar[i].links;CORPUS[i].headings=zwaar[i].headings;CORPUS[i].lists=zwaar[i].lists;
+      CORPUS[i].text=zwaar[i].text;CORPUS[i].links=zwaar[i].links;CORPUS[i].headings=zwaar[i].headings;CORPUS[i].lists=zwaar[i].lists;CORPUS[i].images=zwaar[i].images;
     }
   })();
   // Mislukt het zware deel, dan halen we alsnog het volledige corpus op. Liever een trage app
@@ -2003,7 +2103,7 @@ function startTekstDownload(){
     const vol=await r2.json();
     if(vol.length!==CORPUS.length)throw e;
     for(let i=0;i<CORPUS.length;i++){
-      CORPUS[i].text=vol[i].text;CORPUS[i].links=vol[i].links;CORPUS[i].headings=vol[i].headings;CORPUS[i].lists=vol[i].lists;
+      CORPUS[i].text=vol[i].text;CORPUS[i].links=vol[i].links;CORPUS[i].headings=vol[i].headings;CORPUS[i].lists=vol[i].lists;CORPUS[i].images=vol[i].images;
     }
   });
 }
@@ -3206,6 +3306,226 @@ function rdBronnenLijst(slot,openCite){
     m.onchange=()=>{document.body.classList.toggle("toon-tijden",m.checked);try{localStorage.setItem("vk_meettijden",m.checked?"1":"0");}catch(e){}};
   }
 }
+// ---- Afbeeldingen (bijv. de kaart bij een reisadvies) ------------------------------------------
+// Het corpus kan per pagina "images" hebben: [[src, alt, pos], ...] met pos = de plek in de tekst
+// waarna de afbeelding staat (zie scripts/beelden.py). In de bronweergave staat de afbeelding op die
+// plek; bij een antwoord staat hij onder de tekst als het citaat onder hetzelfde kopje staat.
+// Een klik vergroot de afbeelding. Lukt het laden niet, dan verdwijnt het figuur stil.
+function figuurHTML(src,alt,onderschrift){
+  const a=escapeHtml(alt||""),s=escapeHtml(src);
+  return `<figure class="vfig"><button type="button" class="vfig-knop" data-groot="${s}" data-alt="${a}" title="Klik om te vergroten">`
+    +`<img src="${s}" alt="${a}" loading="lazy" onerror="this.closest('figure').hidden=true"></button>`
+    +((onderschrift||alt)?`<figcaption>${escapeHtml(onderschrift||alt)}</figcaption>`:"")+`</figure>`;
+}
+function beeldenBijAntwoord(r){
+  const uit=[],gezien=new Set();
+  const laatsteKop=(idx,pos)=>{const s=sectieVan(idx,pos);return s&&s.pad.length?s.pad[s.pad.length-1]:"";};
+  for(const c of (r.citations||[])){
+    const p=CORPUS[c.srcIdx];
+    if(!p||!Array.isArray(p.images)||!p.images.length||!p.text)continue;
+    const start=Number.isInteger(c.start)?c.start:p.text.indexOf(c.text);
+    if(start<0)continue;
+    const kop=laatsteKop(c.srcIdx,start);
+    for(const b of p.images){
+      if(!Array.isArray(b)||!b[0]||gezien.has(b[0]))continue;
+      if(laatsteKop(c.srcIdx,b[2])!==kop)continue;
+      gezien.add(b[0]);uit.push({src:b[0],alt:b[1]||"",pagina:cleanTitle(p.title)});
+    }
+  }
+  return uit;
+}
+function antwoordBeelden(slot,r){
+  const bel=[...slot.querySelectorAll(".bubble.antwoord:not(.intern)")].pop();
+  const b=bel&&beeldenBijAntwoord(r);
+  if(!b||!b.length)return;
+  const div=document.createElement("div");div.className="ant-beelden";
+  div.innerHTML=b.map(x=>figuurHTML(x.src,x.alt,x.alt?x.alt+" · "+x.pagina:x.pagina)).join("");
+  const voet=bel.querySelector(".answer-footer");
+  bel.insertBefore(div,voet||null);
+}
+function toonBeeld(src,alt){
+  let o=document.getElementById("beeld-groot");
+  if(!o){
+    o=document.createElement("div");o.id="beeld-groot";o.className="beeld-groot";o.hidden=true;
+    o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Afbeelding");
+    o.innerHTML='<div class="bg-vak"><img alt=""><div class="bg-voet"><span class="bg-alt"></span>'
+      +'<a class="bg-open" target="_blank" rel="noreferrer">Open in nieuw tabblad ↗</a><button type="button" class="bg-sluit">Sluiten</button></div></div>';
+    document.body.appendChild(o);
+    o.addEventListener("click",e=>{if(e.target===o||e.target.closest(".bg-sluit"))sluitBeeld();});
+  }
+  const img=o.querySelector("img");img.src=src;img.alt=alt||"";
+  o.querySelector(".bg-alt").textContent=alt||"";o.querySelector(".bg-open").href=src;
+  o.hidden=false;o.querySelector(".bg-sluit").focus();
+}
+function sluitBeeld(){const o=document.getElementById("beeld-groot");if(o)o.hidden=true;}
+document.addEventListener("click",e=>{const k=e.target.closest(".vfig-knop");if(!k)return;e.preventDefault();toonBeeld(k.dataset.groot,k.dataset.alt);});
+document.addEventListener("keydown",e=>{const o=document.getElementById("beeld-groot");
+  if(e.key==="Escape"&&o&&!o.hidden){e.stopImmediatePropagation();e.preventDefault();sluitBeeld();}},true);
+
+// ---- Redesign: zoekvoortgang als stappenlijst --------------------------------------------------
+// stap() meldt elke nieuwe stap; hier groeit per beurt een lijst mee: klaar (met tijd), bezig, en
+// grijze balken waar het antwoord komt. Alleen zichtbaar in de redesign (de regel met de glinsterende
+// tekst blijft in het oude ontwerp).
+function rdStap(turn,tekst){
+  const ld=turn&&turn.querySelector(".loading");if(!ld)return;
+  let ol=ld.querySelector(".rd-stappen");
+  if(!ol){
+    ol=document.createElement("ol");ol.className="rd-stappen";ld.appendChild(ol);
+    const sk=document.createElement("div");sk.className="rd-skelet";sk.setAttribute("aria-hidden","true");sk.innerHTML="<i></i><i></i><i></i>";ld.appendChild(sk);
+  }
+  const nu=performance.now(),vorige=ol.querySelector("li.bezig");
+  if(vorige){
+    vorige.classList.replace("bezig","klaar");
+    const t=document.createElement("span");t.className="rd-stap-tijd";
+    t.textContent=((nu-(+vorige.dataset.t0))/1000).toFixed(1).replace(".",",")+" s";vorige.appendChild(t);
+    const x=vorige.querySelector(".rd-stap-extra");if(x)x.remove();
+  }
+  const li=document.createElement("li");li.className="bezig";li.dataset.t0=String(nu);
+  li.innerHTML='<span class="rd-bol" aria-hidden="true"></span><span class="rd-stap-naam"></span>';
+  li.querySelector(".rd-stap-naam").textContent=tekst.replace(/…$/,"");
+  ol.appendChild(li);
+}
+function rdStapExtra(turn,tekst){
+  const li=turn&&turn.querySelector(".loading .rd-stappen li.bezig");if(!li)return;
+  let x=li.querySelector(".rd-stap-extra");
+  if(!x){x=document.createElement("span");x.className="rd-stap-extra";li.appendChild(x);}
+  x.textContent=" · "+tekst;
+}
+
+// ---- Redesign: bronnummer na een opsomming niet los op een eigen regel ------------------------
+// Staat een nummer alleen in een alinea direct na een opsomming, dan gaat het mee naar het laatste
+// punt van die opsomming. Een klein bronkaartje bij aanwijzen laat zien waar het stuk vandaan komt.
+function rdNummersNetjes(slot,r){
+  if(!document.body.classList.contains("rd"))return;
+  slot.querySelectorAll(".cite-chip, .intern-chip").forEach(chip=>{
+    const ouder=chip.parentElement;if(!ouder||ouder.matches("li, td"))return;
+    const tekst=[...ouder.childNodes].filter(n=>!(n.nodeType===1&&n.matches(".cite-chip, .intern-chip"))).map(n=>n.textContent).join("").trim();
+    if(tekst)return;
+    const vorige=ouder.previousElementSibling;
+    const lijst=vorige&&(vorige.matches("ul, ol")?vorige:vorige.querySelector&&vorige.querySelector(":scope > ul:last-child, :scope > ol:last-child"));
+    const li=lijst&&lijst.querySelector(":scope > li:last-child");
+    if(!li)return;
+    li.appendChild(document.createTextNode(" "));
+    [...ouder.querySelectorAll(".cite-chip, .intern-chip")].forEach(c=>li.appendChild(c));
+    if(!ouder.textContent.trim())ouder.remove();
+  });
+  // bronkaartje bij aanwijzen
+  slot.querySelectorAll(".cite-chip[data-ci]").forEach(chip=>{
+    const c=r.citations&&r.citations[+chip.dataset.ci];if(!c)return;
+    const titel=cleanTitle((c.src&&c.src.title)||(CORPUS[c.srcIdx]||{}).title||"Bron");
+    const pad=c.sectie&&c.sectie.pad&&c.sectie.pad.length?c.sectie.pad.join(" › "):"";
+    chip.removeAttribute("title");
+    const toon=()=>rdTip(chip,titel,pad),weg=()=>rdTip(null);
+    chip.addEventListener("mouseenter",toon);chip.addEventListener("focus",toon);
+    chip.addEventListener("mouseleave",weg);chip.addEventListener("blur",weg);
+  });
+}
+function rdTip(chip,titel,pad){
+  let t=document.getElementById("rd-tip");
+  if(!chip){if(t)t.hidden=true;return;}
+  if(!t){t=document.createElement("div");t.id="rd-tip";t.className="rd-tip";t.setAttribute("role","tooltip");document.body.appendChild(t);}
+  t.innerHTML=`<b>${escapeHtml(titel)}</b>${pad?`<span>${escapeHtml(pad)}</span>`:""}<em>Klik om de bron te openen</em>`;
+  t.hidden=false;
+  const r=chip.getBoundingClientRect(),w=Math.min(320,innerWidth-24);
+  t.style.width=w+"px";
+  t.style.left=Math.max(12,Math.min(r.left-12,innerWidth-w-12))+"px";
+  const onder=r.bottom+8,boven=r.top-8-t.offsetHeight;
+  t.style.top=(onder+t.offsetHeight>innerHeight-12&&boven>12?boven:onder)+"px";
+}
+
+// ---- Redesign: kopiëren voor e-mail of WhatsApp (in plaats van "Simpelere taal") --------------
+function rdWhatsappTekst(r){
+  const delen=[],urls=[];
+  for(const b of answerBlocks(r)){
+    if(b.type==="bridge")continue;
+    if(b.type==="generated"){delen.push(b.text);continue;}
+    const c=r.citations&&r.citations[b.ci];
+    delen.push(c?citaatMetLinks(c):b.text);
+    if(b.sourceUrl&&!urls.includes(b.sourceUrl))urls.push(b.sourceUrl);
+  }
+  return delen.join("\n\n")+(urls.length?"\n\nMeer informatie:\n"+urls.join("\n"):"");
+}
+// E-mail: gewone alinea's (zonder kopjespad en aanhalingstekens), de bronlink eronder, met aanhef en groet.
+function rdMailTekst(r){return "Beste meneer/mevrouw,\n\n"+rdWhatsappTekst(r)+"\n\nMet vriendelijke groet,";}
+function rdKopieMenu(slot,r){
+  const ca=slot.querySelector(".copy-answer");if(!ca||!ca.parentNode)return;
+  const wrap=document.createElement("span");wrap.className="rd-kopie rd-alleen";
+  wrap.innerHTML='<button type="button" class="act-btn rd-kopie-knop" aria-haspopup="menu" aria-expanded="false">E-mail of WhatsApp <span aria-hidden="true">▾</span></button>'
+    +'<div class="rd-kopie-menu" role="menu" hidden>'
+    +'<button type="button" role="menuitem" data-vorm="mail"><b>Kopieer voor e-mail</b><small>Met aanhef, het antwoord en de bronlink</small><span class="rd-kopie-vb"></span></button>'
+    +'<button type="button" role="menuitem" data-vorm="whatsapp"><b>Kopieer voor WhatsApp</b><small>Het antwoord met de link eronder, zonder aanhef</small><span class="rd-kopie-vb"></span></button>'
+    +'</div>';
+  ca.parentNode.insertBefore(wrap,ca.nextSibling);
+  const knop=wrap.querySelector(".rd-kopie-knop"),menu=wrap.querySelector(".rd-kopie-menu");
+  const tekst={mail:()=>rdMailTekst(r),whatsapp:()=>rdWhatsappTekst(r)};
+  const open=o=>{menu.hidden=!o;knop.setAttribute("aria-expanded",o);
+    if(o)menu.querySelectorAll("[data-vorm]").forEach(b=>{const t=tekst[b.dataset.vorm]();b.querySelector(".rd-kopie-vb").textContent=t.length>160?t.slice(0,160)+"…":t;});};
+  knop.onclick=e=>{e.stopPropagation();open(menu.hidden);};
+  menu.querySelectorAll("[data-vorm]").forEach(b=>b.onclick=e=>{e.stopPropagation();open(false);copyText(tekst[b.dataset.vorm](),knop);});
+  document.addEventListener("click",e=>{if(!wrap.contains(e.target))open(false);});
+  wrap.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){e.stopPropagation();open(false);knop.focus();}});
+}
+
+// ---- Redesign: instellingen als paneel van rechts met tabbladen --------------------------------
+// De bestaande bedieningselementen blijven waar ze zijn (en houden hun werking); ze krijgen alleen een
+// tabblad toegewezen. Het oude ontwerp ziet daar niets van.
+{
+  const kb=document.getElementById("keybar");
+  if(kb){
+    const TAB={ai:"AI-dienst",weergave:"Weergave",spraak:"Spraak",gev:"Geavanceerd"};
+    const metId=id=>document.getElementById(id);
+    const label=id=>{const el=metId(id);return el&&(el.closest("label")||el);};
+    const zet=(el,tab)=>{if(el)el.dataset.rdtab=tab;};
+    ["provider","model","apikey","keylink","proxyurl","keystatus","lokaal-dl","lokaal-status"].forEach(id=>zet(metId(id),"ai"));
+    zet(label("demomodus"),"ai");
+    ["redesign","meettijden","generatief","streamen"].forEach(id=>zet(label(id),"weergave"));
+    ["spraak-motor","spraak-tekst"].forEach(id=>zet(label(id),"spraak"));
+    zet(label("turbo"),"gev");zet(metId("kernen-optie"),"gev");zet(metId("fb-export"),"gev");
+    zet(kb.querySelector('a[href="over-leo.html"]'),"gev");
+    zet(metId("semstatus"),"status");zet(metId("buildstatus"),"status");
+    const UITLEG={demomodus:"Voorbeeldvragen krijgen een opgenomen antwoord, zonder AI.",redesign:"Het nieuwe ontwerp in de rijkshuisstijl. Uitvinken toont het oude ontwerp.",
+      meettijden:"Hoe lang elke stap duurde, onder het antwoord.",generatief:"De AI schrijft zelf een antwoord; de nummers wijzen naar de bron.",
+      streamen:"Bij een generatief antwoord verschijnt de tekst zin voor zin.","spraak-tekst":"Laat zien wat Leo letterlijk verstaat.",
+      turbo:"Experimenteel: sneller, mogelijk minder precies.","meer-kernen":"Voor het model in de browser. De pagina herlaadt."};
+    Object.entries(UITLEG).forEach(([id,t])=>{const l=label(id);if(l&&l.tagName==="LABEL"){const s=document.createElement("small");s.className="rd-uitleg rd-alleen";s.textContent=t;l.appendChild(s);}});
+    const kop=document.createElement("div");kop.className="rd-inst-kop rd-alleen";
+    kop.innerHTML='<h2>Instellingen</h2><button type="button" class="rd-inst-sluit" aria-label="Instellingen sluiten">✕</button>';
+    const tabs=document.createElement("div");tabs.className="rd-inst-tabs rd-alleen";tabs.setAttribute("role","tablist");
+    tabs.innerHTML=Object.entries(TAB).map(([k,v])=>`<button type="button" role="tab" data-tab="${k}">${v}</button>`).join("");
+    kb.insertBefore(tabs,kb.firstChild);kb.insertBefore(kop,kb.firstChild);
+    const kies=k=>{kb.dataset.rdtab=k;tabs.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k));
+      try{localStorage.setItem("vk_inst_tab",k);}catch(e){}};
+    let start="ai";try{start=localStorage.getItem("vk_inst_tab")||"ai";}catch(e){}
+    kies(TAB[start]?start:"ai");
+    tabs.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>kies(b.dataset.tab));
+    const dim=document.createElement("div");dim.className="rd-inst-dim rd-alleen";kb.parentNode.insertBefore(dim,kb.nextSibling);
+    const sluit=()=>{if(typeof setSettings==="function")setSettings(false);};
+    kop.querySelector(".rd-inst-sluit").onclick=sluit;dim.onclick=sluit;
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("rd")&&!kb.classList.contains("hidden"))sluit();});
+  }
+}
+
+// ---- Redesign: de vraag blijft in beeld bij scrollen -------------------------------------------
+{
+  const vast=document.createElement("div");vast.className="rd-vastevraag";vast.hidden=true;
+  vast.innerHTML='<span class="rd-vv-nr"></span><span class="rd-vv-t"></span><button type="button" class="rd-vv-knop">↑ Naar de vraag</button>';
+  conv.parentNode.insertBefore(vast,conv);
+  let huidige=null;
+  const bijwerken=()=>{
+    if(!document.body.classList.contains("rd")||document.body.classList.contains("is-welcome")){vast.hidden=true;return;}
+    const top=conv.getBoundingClientRect().top,beurten=[...conv.querySelectorAll(":scope>.turn")];
+    let i=-1;beurten.forEach((t,n)=>{if(t.getBoundingClientRect().top<=top+4)i=n;});
+    const t=beurten[i],rij=t&&t.querySelector(".row.user");
+    if(!t||t.classList.contains("rd-dicht")||!rij||rij.getBoundingClientRect().bottom>top+4||t.getBoundingClientRect().bottom<top+80){vast.hidden=true;return;}
+    huidige=t;vast.style.top=(conv.offsetTop)+"px";
+    vast.querySelector(".rd-vv-nr").textContent="Vraag "+(i+1);
+    vast.querySelector(".rd-vv-t").textContent=(t.querySelector(".bubble.vraag")||{}).textContent||"";
+    vast.hidden=false;
+  };
+  conv.addEventListener("scroll",bijwerken,{passive:true});
+  addEventListener("resize",bijwerken);
+  vast.querySelector(".rd-vv-knop").onclick=()=>{if(huidige)conv.scrollTo({top:conv.scrollTop+huidige.getBoundingClientRect().top-conv.getBoundingClientRect().top-12,behavior:"smooth"});};
+}
 // ---- Lokaal model beheren: eerst downloaden, dan pas gebruiken ----
 // Zonder deze knop begon de download pas bij de eerste vraag, en dan sta je met een klant aan
 // de lijn 800 MB te wachten zonder dat je dat had zien aankomen.
@@ -3316,7 +3636,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 176";
+const APP_VERSION="build 177";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
@@ -4750,7 +5070,8 @@ async function demoSchrijf(ruw,citations,live){
 }
 document.getElementById("form").addEventListener("submit",(e)=>{e.preventDefault();const q=inputEl.value.trim();if(!q)return;inputEl.value="";runQuestion(q);refreshComposer();});
 
-const cleanTitle=t=>(t||"").replace(/\s*\|\s*NederlandWereldwijd\s*$/i,"").trim();
+// Reisadviezen hebben "… | Ministerie van Buitenlandse Zaken | NederlandWereldwijd": beide staartjes eraf.
+const cleanTitle=t=>(t||"").replace(/\s*\|\s*NederlandWereldwijd\s*$/i,"").replace(/\s*\|\s*Ministerie van Buitenlandse Zaken\s*$/i,"").trim();
 inputEl.addEventListener("input",refreshComposer);
 
 // ---- Ambient luistermodus via lokale Vosk (streaming spraakherkenning in de browser) ----
@@ -6289,12 +6610,14 @@ function stap(turn,tekst){
   }
   const el=turn&&turn.querySelector(".shimmer");
   if(el)el.textContent=tekst+"…";
+  rdStap(turn,tekst);
 }
 // Het model kan nog binnenkomen terwijl we wachten; laat dat percentage meelopen.
 function stapModel(turn){
   if(!SEM.ready&&SEM.pct>0&&SEM.pct<100){
     const el=turn&&turn.querySelector(".shimmer");
     if(el)el.textContent="Zoekmodel binnenhalen… "+SEM.pct+"%";
+    rdStapExtra(turn,"zoekmodel "+SEM.pct+"%");
   }
 }
 function stapKlaar(turn){
@@ -6518,7 +6841,10 @@ function renderResult(turn,r,voorlopig){
     el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&el.classList.contains("src-card")){e.preventDefault();openCite(el);}};
   });
   rdBronnenLijst(slot,openCite);
+  rdNummersNetjes(slot,r);
+  antwoordBeelden(slot,r);
   const ca=slot.querySelector(".copy-answer");if(ca)ca.onclick=()=>copyText(answerPlainText(r),ca);
+  rdKopieMenu(slot,r);
   const sa=slot.querySelector(".simpel-answer");if(sa)sa.onclick=()=>toonSimpel(r,sa);
   const up=slot.querySelector(".fb-up"),dn=slot.querySelector(".fb-down");
   if(up)up.onclick=()=>logFeedback(r,1,up);
@@ -6562,7 +6888,7 @@ function isContinuation(prev,cur){
 }
 // Render de paginatekst als een echte pagina: losse regels worden samengevoegd tot alinea's,
 // H2-koppen worden uitklapbare secties (de sectie met het citaat staat open) en het citaat blijft geel.
-function buildSourceHTML(fullText,quote,headings,links,lists){
+function buildSourceHTML(fullText,quote,headings,links,lists,images){
   // Linkify de (geëscapete) tekst met de echte pagina-links: zie linkTreffers.
   const linkList=linkLijst(links,escapeHtml);
   function linkify(escd){
@@ -6629,8 +6955,12 @@ function buildSourceHTML(fullText,quote,headings,links,lists){
   // 3) Net als op NederlandWereldwijd: H2 = zichtbare sectiekop, H3 = uitklapper (accordeon).
   //    De uitklapper met het gele citaat staat automatisch open.
   let out="",acc=null;
+  // Afbeeldingen (zie scripts/beelden.py) komen direct na het blok waarin hun positie valt.
+  const beelden=(images||[]).filter(x=>Array.isArray(x)&&x[0]).slice().sort((a,b)=>a[2]-b[2]);let bi=0;
+  const legBeelden=tot=>{let h="";while(bi<beelden.length&&beelden[bi][2]<=tot){h+=figuurHTML(beelden[bi][0],beelden[bi][1]);bi++;}if(h){if(acc)acc.body+=h;else out+=h;}};
   const flushAcc=()=>{if(acc){out+=`<details class="vacc"${(acc.hit||openAll)?" open":""}><summary class="vh vh3">${acc.sum}</summary><div class="vacc-body">${acc.body}</div></details>`;acc=null;}};
   for(const b of blocks){
+    legBeelden(b.s);
     if(b.h===3){flushAcc();acc={sum:span(b.s,b.e),body:"",hit:hits(b.s,b.e)};}
     else if(b.h===2){flushAcc();out+=`<div class="vh vh2">${span(b.s,b.e)}</div>`;}
     else if(b.h===1){flushAcc();out+=`<div class="vh vh1">${span(b.s,b.e)}</div>`;}
@@ -6653,6 +6983,7 @@ function buildSourceHTML(fullText,quote,headings,links,lists){
       if(acc){acc.body+=piece;if(hits(b.s,b.e))acc.hit=true;}else out+=piece;
     }
   }
+  legBeelden(Infinity);
   flushAcc();
   return {html:out,found:ms>=0};
 }
@@ -6712,7 +7043,7 @@ async function openViewer(srcIdx,quote,url,title){
   await tekstKlaar();
   const page=Number.isInteger(srcIdx)?CORPUS[srcIdx]:null;
   const text=page?page.text:"";
-  const built=buildSourceHTML(text,quote,page&&page.headings,page&&page.links,page&&page.lists);
+  const built=buildSourceHTML(text,quote,page&&page.headings,page&&page.links,page&&page.lists,page&&page.images);
   viewerTitle.textContent=title||(page&&page.title)||"Bronpagina";
   viewerOpen.href=textFragmentUrl(url||(page&&page.url),quote,page&&page.headings);
   viewerBody.innerHTML=(built.found?"":'<div class="viewer-note">Dit citaat kon niet exact op de pagina worden gemarkeerd; hieronder staat de volledige paginatekst.</div>')+built.html;

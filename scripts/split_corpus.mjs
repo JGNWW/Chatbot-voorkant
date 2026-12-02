@@ -22,6 +22,7 @@ const lite = corpus.map(p => ({ title: p.title || "", url: p.url || "", desc: p.
 const zwaar = corpus.map(p => {
   const z = { text: p.text || "", links: p.links || [], headings: p.headings || [] };
   if (Array.isArray(p.lists)) z.lists = p.lists;
+  if (Array.isArray(p.images) && p.images.length) z.images = p.images;   // zie scripts/beelden.py
   return z;
 });
 

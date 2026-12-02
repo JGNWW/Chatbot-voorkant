@@ -13,6 +13,9 @@ from pathlib import Path
 import httpx
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from beelden import beelden  # noqa: E402
+
 SITEMAP_URL = "https://www.nederlandwereldwijd.nl/paginas/sitemap.xml"
 OUT = Path(__file__).resolve().parent.parent / "docs" / "data" / "corpus.json"
 CONCURRENCY = 12
@@ -31,7 +34,7 @@ BASE = "https://www.nederlandwereldwijd.nl"
 DROP_HEADINGS = {"Contact", "Ook nuttig"}
 
 
-def extract(html: str, url: str) -> tuple[str, str, str, list, list]:
+def extract(html: str, url: str) -> tuple[str, str, str, list, list, list]:
     soup = BeautifulSoup(html, "lxml")
     title = soup.title.get_text(strip=True) if soup.title else url
     # Meta-omschrijving = beknopte, redactioneel geschreven samenvatting (zoek-index).
@@ -78,7 +81,9 @@ def extract(html: str, url: str) -> tuple[str, str, str, list, list]:
         out.append(lines[i])
         i += 1
     headings = [[lvl, t] for lvl, t in headings if t not in DROP_HEADINGS]
-    return title, desc, cap_text("\n".join(out)), headings, links
+    text = cap_text("\n".join(out))
+    # Afbeeldingen (bijv. de kaart bij een reisadvies) met hun plek in de opgeslagen tekst.
+    return title, desc, text, headings, links, beelden(main, text)
 
 
 BEGINLETTER = re.compile(r"(^|[^\w])([A-ZÀ-Þ])\n(?=[a-zß-ÿ])", re.M)
@@ -133,10 +138,10 @@ async def crawl():
                     try:
                         r = await client.get(url, timeout=25)
                         r.raise_for_status()
-                        title, desc, text, headings, links = extract(r.text, url)
+                        title, desc, text, headings, links, images = extract(r.text, url)
                         if text:
                             corpus.append({"url": url, "title": title, "desc": desc, "text": text,
-                                           "headings": headings, "links": links})
+                                           "headings": headings, "links": links, "images": images})
                         break
                     except Exception:
                         if attempt == 1:
