@@ -3236,7 +3236,11 @@ function refreshMode(){
   keyStatus.textContent=aan?("AI-modus actief — "+p.label+" / "+naam+(lokaal?" · draait op dit apparaat":""))
                            :("Demo-modus (geen AI). Tip: "+(p.proxy&&!nimBasis()?"vul ook het adres van je NVIDIA-doorgeefluik in (https://…) — zie proxy/README.md":p.keyHint));
   if(p.proxy&&nimBasis()&&p.laatsteFout)keyStatus.textContent+=" · ⚠ Modellenlijst ophalen mislukt: "+p.laatsteFout;
-  modeBadge.innerHTML=aan?'<span class="badge ai">AI</span>':'<span class="badge demo">DEMO</span>';
+  // In de redesign toont het label in de kop het buildnummer (in de demomodus met "Demo" ervoor);
+  // in het oude ontwerp blijft het AI / DEMO.
+  let bouw="Build";try{bouw=String(APP_VERSION).replace(/^build/i,"Build");}catch(e){}  // APP_VERSION staat verderop
+  modeBadge.innerHTML=aan?`<span class="badge ai"><span class="i-oud">AI</span><span class="i-rd">${bouw}</span></span>`
+    :`<span class="badge demo"><span class="i-oud">DEMO</span><span class="i-rd">Demo · ${bouw.toLowerCase()}</span></span>`;
   toonLokaalKnop();
 }
 
@@ -3264,8 +3268,9 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 174";
+const APP_VERSION="build 175";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
+refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
 
 // AI-instellingen achter het tandwiel. Standaard ingeklapt, maar open als er nog geen sleutel is.
