@@ -138,7 +138,7 @@ main{padding:8px var(--zijkant) 24px;}
 
 <header class="band">
   <div class="band-rij">
-    <a class="merk" href="./" title="Naar Leo"><img src="assets/leo-wit.png" alt=""><span class="naam">Leo <span>· jouw voorlichtersassistent</span></span></a>
+    <a class="merk" href="./" title="Naar Leo"><img src="assets/leo-wit-v2.png" alt=""><span class="naam">Leo <span>· jouw voorlichtersassistent</span></span></a>
     <span class="spacer"></span>
     <a class="terug" href="./"><svg class="ic"><use href="#i-terug"/></svg> Terug naar Leo</a>
   </div>
@@ -291,7 +291,7 @@ main{padding:8px var(--zijkant) 24px;}
 </footer>
 <script>
 // Paasei: Leo knipoogt één keer zodra je de muis op hem zet.
-(()=>{const KNIP="assets/leo-wit-knipoog.png";new Image().src=KNIP;
+(()=>{const KNIP="assets/leo-knipoog-v2.png";new Image().src=KNIP;
   document.querySelectorAll(".merk img").forEach(img=>img.addEventListener("mouseenter",()=>{
     if(img.dataset.knip)return;const oud=img.getAttribute("src");img.dataset.knip="1";img.src=KNIP;
     setTimeout(()=>{img.src=oud;delete img.dataset.knip;},300);}));})();

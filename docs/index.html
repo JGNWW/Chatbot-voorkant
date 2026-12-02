@@ -1014,7 +1014,7 @@ body.rd .viewer-close{border-radius:3px;}
       <label class="spraak-optie" title="Alleen nodig om te controleren of u goed verstaan wordt"><input type="checkbox" id="spraak-tekst"> gesprekstekst tonen tijdens spraak</label>
       <button type="button" class="fb-export" id="fb-export" title="Download de lokaal opgeslagen feedback en gemiste vragen als CSV">feedback exporteren ↓</button>
     </div>
-    <section class="rd-hero" aria-label="Welkom"><img src="assets/leo-wit.png" alt=""><div><h2>Leo</h2><p>Jouw voorlichtersassistent</p></div><label for="input">Welke vraag heeft de klant?</label></section>
+    <section class="rd-hero" aria-label="Welkom"><img src="assets/leo-wit-v2.png" alt=""><div><h2>Leo</h2><p>Jouw voorlichtersassistent</p></div><label for="input">Welke vraag heeft de klant?</label></section>
     <main class="conversation" id="conv">
       <p class="empty welcome" id="loadmsg">Corpus laden…</p>
       <div class="samples" id="samples"></div>
@@ -3240,7 +3240,7 @@ function loadKey(){keyInput.value=localStorage.getItem("apikey_"+provSel.value)|
 // ---- Redesign (rijkshuisstijl) aan/uit. Standaard aan; de klasse "rd" op body is al gezet
 // door het scriptje direct na <body>, zodat het oude ontwerp niet eerst even zichtbaar is. ----
 {
-  const LEO_OUD="assets/avatar.png",LEO_RD="assets/leo-wit.png";
+  const LEO_OUD="assets/avatar.png",LEO_RD="assets/leo-wit-v2.png";
   const zetLogo=on=>document.querySelectorAll(".brand-logo").forEach(i=>{i.src=on?LEO_RD:LEO_OUD;});
   const rd=document.getElementById("redesign");
   if(rd){
@@ -3528,10 +3528,10 @@ function rdKopieMenu(slot,r){
 }
 // ---- Paasei: Leo knipoogt één keer zodra je de muis op hem zet (redesign) ----
 {
-  const KNIP="assets/leo-wit-knipoog.png";new Image().src=KNIP;   // vooraf laden: geen flits
+  const KNIP="assets/leo-knipoog-v2.png";new Image().src=KNIP;   // vooraf laden: geen flits
   const knipoog=img=>{
     if(!document.body.classList.contains("rd")||img.dataset.knip)return;
-    const oud=img.getAttribute("src");if(!/leo-wit\.png$/.test(oud))return;
+    const oud=img.getAttribute("src");if(!/leo-wit-v2\.png$/.test(oud))return;
     img.dataset.knip="1";img.src=KNIP;
     setTimeout(()=>{img.src=oud;delete img.dataset.knip;},300);
   };
@@ -3647,7 +3647,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 179";
+const APP_VERSION="build 180";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
