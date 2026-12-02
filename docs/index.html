@@ -580,7 +580,7 @@ body.viewer-active .viewer{width:min(560px,94vw);}
    aan). Uitvinken geeft het oude ontwerp terug, zonder dat er hierboven iets is veranderd.
    Kleuren zoals nederlandwereldwijd.nl ze zelf benoemt. Oranje = alleen voor de voorlichter
    (de vraag, interne informatie), blauw = voor de burger. */
-.rd-alleen,.rd-hero,.rd-voet{display:none;}
+.rd-alleen,.rd-hero,.rd-voet,.rd-voet2{display:none;}
 body.rd .rd-alleen{display:revert;}
 body.rd .rd-alleen[hidden]{display:none;}
 body.rd .i-oud,body:not(.rd) .i-rd{display:none !important;}
@@ -629,11 +629,14 @@ body.rd.is-welcome .rd-hero{display:flex;order:2;flex-wrap:wrap;align-items:cent
 body.rd.is-welcome .composer{order:3;position:static;margin:0;background:var(--nw-primair);padding:12px var(--nw-zijkant) 60px;border-bottom-right-radius:96px;}
 body.rd.is-welcome .composer-pill{border-color:#fff;box-shadow:none;}
 body.rd.is-welcome .composer-inner{max-width:none;margin:0;}
-body.rd.is-welcome .composer::after{content:"Leo zoekt op NederlandWereldwijd.nl en neemt de tekst letterlijk over.";display:block;color:#fff;font-size:.85rem;margin-top:10px;}
+body.rd.is-welcome .composer::after{content:"Leo zoekt met AI, maar de antwoorden komen letterlijk van de (voorlichters)website.";display:block;color:#fff;font-size:.85rem;margin-top:10px;}
 body.rd.is-welcome .conversation{order:5;flex:0 0 auto;margin:0;padding:36px var(--nw-zijkant) 40px;overflow:visible;}
 body.rd.is-welcome .rd-voet{display:flex;order:6;margin-top:auto;align-items:center;gap:16px;background:var(--nw-primair);color:#fff;
   padding:24px var(--nw-zijkant);border-top-right-radius:56px;font-size:1.55rem;font-weight:700;letter-spacing:-.01em;}
 .rd-voet img{width:58px;height:58px;}
+body.rd.is-welcome .rd-voet2{display:flex;order:7;flex-wrap:wrap;gap:12px 72px;background:var(--nw-grijs);border-bottom-left-radius:40px;padding:18px var(--nw-zijkant);font-size:1rem;}
+body.rd .rd-voet2 a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;}
+body.rd .rd-voet2 a:hover{text-decoration-thickness:2px;}
 body.rd .welcome{max-width:none;margin:0 0 4px;text-align:left;font-size:1rem;color:var(--nw-grijs-donker);}
 body.rd .welcome .welcome-logo,body.rd .welcome strong,body.rd .welcome .hint{display:none;}
 body.rd .samples{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;max-width:none;margin:0;border-top:1px solid var(--nw-grijs);padding-top:22px;justify-content:stretch;}
@@ -653,7 +656,7 @@ body.rd .turn:not(:last-child)::after{content:"";position:absolute;left:16px;top
 body.rd .row.user{justify-content:flex-start;align-items:flex-start;margin-bottom:22px;}
 body.rd .vraagblok{align-items:flex-start;max-width:100%;}
 body.rd .bubble.vraag{background:none;color:#000;font-weight:400;font-size:1.6rem;line-height:1.25;padding:0 0 2px 26px;border-left:3px solid var(--nw-oranje);border-radius:0;max-width:100%;}
-body.rd .bubble.vraag::before{content:"Vraag van de burger";display:block;color:var(--nw-oranje-tekst);font-size:1.05rem;line-height:1.4;margin-bottom:2px;}
+body.rd .bubble.vraag::before{content:"Vraag van de burger";display:block;color:var(--nw-oranje);font-size:1.05rem;line-height:1.4;margin-bottom:2px;}
 body.rd .turn+.turn .bubble.vraag::before{content:"Vervolgvraag";}
 body.rd .vraagblok:has(.gesproken) .bubble.vraag::before{content:"Gehoord in het gesprek";}
 body.rd .gesproken,body.rd .via-pagina{text-align:left;margin:6px 0 0 29px;font-size:.85rem;color:var(--nw-grijs);}
@@ -664,8 +667,10 @@ body.rd .bubble.antwoord{background:#fff;border:0;border-left:6px solid var(--nw
 body.rd .bubble.antwoord.intern{background:#fff;border:0;border-left:6px solid var(--nw-oranje);}
 body.rd .slot>.bubble+.bubble{margin-top:14px;}
 body.rd .bel-kop{font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nw-primair);margin-bottom:14px;}
-body.rd .intern .bel-kop{color:var(--nw-oranje-tekst);}
-body.rd .intern-chip{border-radius:11px;}
+body.rd .intern .bel-kop{color:var(--nw-oranje);}
+body.rd .intern-chip{display:inline-flex;align-items:center;justify-content:center;background:var(--nw-oranje-tekst);color:#fff;border:0;border-radius:12px;min-width:22px;height:22px;padding:0 6px;font-size:.75rem;vertical-align:2px;}
+body.rd .intern .src-badge{background:var(--nw-oranje-tekst);color:#fff;}
+body.rd .intern .src-card .src-title{color:var(--nw-oranje-tekst);text-decoration-color:var(--nw-oranje-tekst);}
 body.rd .restated-sub{font-size:.95rem;color:var(--nw-grijs-donker);}
 body.rd .intro,body.rd .brug{font-size:1.02rem;color:#000;}
 body.rd .brug{font-style:italic;color:var(--nw-grijs-donker);}
@@ -745,7 +750,8 @@ body.rd .send-btn:disabled{background:transparent;color:var(--nw-rand);}
 body.rd .send-btn.stoppen{background:transparent;color:var(--nw-grijs);}
 body.rd .pill-btn{border:0;border-radius:3px;background:transparent;color:var(--nw-primair);font-weight:700;height:48px;}
 body.rd .pill-btn:hover{background:var(--nw-grond);color:var(--nw-hover);}
-body.rd .ctxbar{background:transparent;padding:0;margin:0 0 10px;font-size:.9rem;}
+/* "Leo onthoudt" staat niet in de redesign; de context werkt wel gewoon door. */
+body.rd .ctxbar{display:none !important;}
 body.rd .ctx-label{color:var(--nw-grijs-donker);font-weight:400;}
 body.rd .ctx-chip{background:#fff;border-color:var(--nw-lichtblauw);color:#000;}
 body.rd .ctx-chip button:hover{background:var(--nw-grond);}
@@ -823,6 +829,7 @@ body.rd .viewer-close{border-radius:3px;}
       <span class="status" id="keystatus"></span>
       <span class="status" id="semstatus">zoeken laden…</span>
       <label class="spraak-optie rd-optie" title="Nieuw ontwerp in de rijkshuisstijl. Uitvinken toont het oude ontwerp."><input type="checkbox" id="redesign"> redesign</label>
+      <a class="rd-alleen" href="over-leo.html" title="Uitleg van alle functies van Leo">over Leo en alle functies</a>
       <span class="status build" id="buildstatus" title="Versie van de app — gebruik dit om te zien of je de nieuwste versie geladen hebt"></span>
       <button type="button" id="lokaal-dl" class="lokaal-btn" hidden></button>
       <label class="spraak-optie lokaal-optie" id="kernen-optie" hidden title="Laat het processor-model alle kernen gebruiken. Hiervoor moet de pagina eenmalig herladen worden."><input type="checkbox" id="meer-kernen"> meerdere kernen gebruiken</label>
@@ -865,6 +872,7 @@ body.rd .viewer-close{border-radius:3px;}
       </div>
     </form>
     <footer class="rd-voet"><img src="assets/nww-wereldbol-wit.svg" alt="">NederlandWereldwijd</footer>
+    <nav class="rd-voet2" aria-label="Over Leo"><a href="over-leo.html">Over Leo</a><a href="over-leo.html#functies">Alle functies</a></nav>
   </div>
 </div>
 <aside class="viewer" id="viewer" aria-hidden="true" aria-label="Bronpagina">
@@ -3198,7 +3206,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 168";
+const APP_VERSION="build 170";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
 
@@ -3268,6 +3276,13 @@ function renderConvoList(){} // no-op
 /* Zijbalk in-/uitklappen op mobiel */
 
 document.getElementById("reset").addEventListener("click",newConversation);
+// Leo (logo en naam) in de kop brengt je terug naar het startscherm, net als "Nieuw gesprek".
+document.querySelectorAll(".brand-logo,.brand-text h1").forEach(el=>{
+  el.setAttribute("role","link");el.tabIndex=0;el.title="Naar het startscherm (nieuw gesprek)";el.style.cursor="pointer";
+  const naarStart=()=>{if(!document.body.classList.contains("is-welcome"))newConversation();};
+  el.addEventListener("click",naarStart);
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();naarStart();}});
+});
 
 (async function load(){
   try{
