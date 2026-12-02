@@ -793,8 +793,10 @@ body.rd .rd-vt{flex:1;min-width:0;}
 body.rd .rd-gec{flex:0 0 auto;align-self:center;font-size:.78rem;font-weight:700;background:var(--nw-focus);border-radius:2px;padding:1px 8px;}
 body.rd .viewer-body .vacc-body{padding:14px 0 6px 32px;}
 /* het citaat: het geel van de site, met een label erboven */
-body.rd .viewer-body mark.hl{background:rgba(255,211,114,.6);box-shadow:0 0 0 3px rgba(255,211,114,.6);border-radius:0;color:#000;}
-body.rd .rd-citlabel{display:table;margin:18px 0 6px -3px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#000;color:#fff;padding:1px 8px;}
+/* Markering zoals Firefox een tekstfragment markeert: alleen achter de tekst, zonder rand eromheen,
+   zodat elke regel recht bij de eerste letter begint. Geel van de site. */
+body.rd .viewer-body mark.hl{background:var(--nw-focus);box-shadow:none;padding:0;border-radius:0;color:#000;}
+body.rd .rd-citlabel{display:table;margin:18px 0 6px 0;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--nw-primair);color:#fff;padding:1px 8px;}
 @media (max-width:760px){body.rd .viewer-body{padding:0 16px 32px;}body.rd .rd-vintro{margin:0 -16px 16px;padding:66px 16px 20px;}body.rd .viewer-body .vacc-body{padding-left:20px;}}
 /* afbeeldingen (beide ontwerpen): in de bronweergave en onder een antwoord; klik = vergroten */
 .vfig{margin:14px 0 16px;}
@@ -3665,7 +3667,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 184";
+const APP_VERSION="build 187";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
