@@ -901,7 +901,8 @@ body.rd .rd-vv-knop{border:0;background:none;color:var(--nw-primair);font:inheri
 /* ingeklapte eerdere vragen: één regel, klik om het antwoord te tonen */
 body.rd .turn.rd-dicht .row.bot{display:none;}
 body.rd .turn.rd-dicht .row.user,body.rd .turn.rd-open .row.user{cursor:pointer;}
-body.rd .turn.rd-dicht .row.user{background:#fff;border-left:3px solid var(--nw-oranje);padding:12px 18px;margin:0;align-items:center;}
+body.rd .turn.rd-dicht .row.user{background:#fff;border-left:3px solid var(--nw-oranje);padding:12px 18px 12px 33px;margin:0;align-items:center;}
+/* 3 px streep + 33 px: de ingeklapte vraag begint op dezelfde lijn als de opengeklapte vraag en de kaarten */
 body.rd .turn.rd-dicht .vraagblok{flex:1;min-width:0;}
 body.rd .turn.rd-dicht .bubble.vraag{flex:1;min-width:0;border:0;padding:0;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 body.rd .turn.rd-dicht .bubble.vraag::before{font-size:.85rem;}
@@ -969,6 +970,7 @@ body.rd .viewer-close{border-radius:3px;}
   body.rd .turn::before,body.rd .turn::after{display:none;}
   body.rd:not(.is-welcome) .composer-inner{margin-left:0;}
   body.rd .bubble.vraag{font-size:1.3rem;padding-left:19px;}
+  body.rd .turn.rd-dicht .row.user{padding-left:19px;}
   body.rd .bubble.antwoord{padding:18px 16px;}
   body.rd .gesproken,body.rd .via-pagina{margin-left:22px;}
   body.rd .rd-voet{font-size:1.2rem;}
@@ -3667,7 +3669,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 187";
+const APP_VERSION="build 188";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
