@@ -572,15 +572,239 @@ body.viewer-active .viewer{width:min(560px,94vw);}
   .welcome{font-size:1.04rem;}
   .answer-actions{gap:8px;}
 }
+/* ================= REDESIGN (rijkshuisstijl) =================
+   Alles hieronder geldt alleen met body.rd: het vinkje "redesign" in de instellingen (standaard
+   aan). Uitvinken geeft het oude ontwerp terug, zonder dat er hierboven iets is veranderd.
+   Kleuren zoals nederlandwereldwijd.nl ze zelf benoemt. Oranje = alleen voor de voorlichter
+   (de vraag, interne informatie), blauw = voor de burger. */
+.rd-alleen,.rd-hero,.rd-voet{display:none;}
+body.rd .rd-alleen{display:revert;}
+body.rd .rd-alleen[hidden]{display:none;}
+body.rd .i-oud,body:not(.rd) .i-rd{display:none !important;}
+body.rd{
+  --nw-primair:#007bc7;--nw-hover:#00537c;--nw-lint:#154273;--nw-grond:#f1faff;--nw-focus:#ffd372;
+  --nw-oranje:#e17000;--nw-oranje-tekst:#ba5c00;--nw-grijs:#5e6568;--nw-grijs-donker:#4b5053;
+  --nw-rand:#bdc6c9;--nw-lijn:#e4e8e9;--nw-lichtblauw:#8fcae7;--nw-blauw-zacht:#dcedf8;
+  --nw-zijkant:max(24px,calc((100% - 1040px) / 2 + 24px));
+  font-family:"Huisletter","Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:17px;color:#000;background:var(--nw-grond);
+}
+body.rd .layout,body.rd .chat{background:var(--nw-grond);}
+body.rd :focus-visible{outline:3px solid var(--nw-focus);outline-offset:2px;}
+body.rd a{color:var(--nw-primair);}
+
+/* Kop: één hemelblauwe band met de ronde hoek van de site */
+body.rd .chat-topbar{background:var(--nw-primair);color:#fff;border:0;min-height:84px;gap:16px;
+  padding:12px var(--nw-zijkant);border-bottom-right-radius:56px;}
+body.rd .brand-logo{width:56px;height:56px;flex:0 0 56px;border:0;box-shadow:0 0 0 3px rgba(255,255,255,.35);}
+body.rd .brand-text h1{color:#fff;font-size:1.35rem;font-weight:700;}
+body.rd .rd-tag{font-weight:400;}
+body.rd .brand-sub,body.rd .brand-text p{display:none;}
+body.rd .settings-btn{color:#fff;font-size:1rem;font-weight:700;padding:8px 12px;border-radius:3px;}
+body.rd .settings-btn:hover{background:rgba(255,255,255,.14);color:#fff;}
+body.rd .settings-btn[aria-expanded="true"]{background:#fff;color:var(--nw-primair);border-color:#fff;}
+body.rd #mode-badge .badge{background:#ffb612;color:#000;border-radius:2px;font-weight:700;letter-spacing:.04em;}
+
+/* Instellingen: wit paneel onder de band */
+body.rd .keybar{background:#fff;border-bottom:1px solid var(--nw-lijn);padding:18px var(--nw-zijkant);font-size:.88rem;color:#000;}
+body.rd .keybar select,body.rd .keybar input:not([type="checkbox"]):not([type="file"]){border:1px solid var(--nw-grijs);border-radius:2px;padding:9px 10px;font-size:.92rem;}
+body.rd .keybar input[type="checkbox"]{accent-color:var(--nw-primair);width:16px;height:16px;}
+body.rd .spraak-optie,body.rd .keybar .status{color:var(--nw-grijs-donker);}
+body.rd .lokaal-btn{border-radius:3px;border-color:var(--nw-primair);color:var(--nw-primair);}
+.rd-optie{font-weight:700;}
+body.rd .rd-optie{color:#000;}
+
+/* Welkom: de band loopt door in een grote kop met het zoekveld (volgorde via order) */
+body.rd.is-welcome .chat{overflow-y:auto;}
+body.rd.is-welcome .chat-topbar{border-bottom-right-radius:0;order:0;}
+body.rd.is-welcome .chat-topbar .brand-logo,body.rd.is-welcome .chat-topbar .brand-text{visibility:hidden;}
+body.rd.is-welcome .keybar{order:4;}
+body.rd.is-welcome .rd-hero{display:flex;order:2;flex-wrap:wrap;align-items:center;gap:8px 24px;background:var(--nw-primair);color:#fff;padding:4px var(--nw-zijkant) 0;}
+.rd-hero img{width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 5px rgba(255,255,255,.3);background:#fff;}
+.rd-hero h2{margin:0;font-size:2.4rem;line-height:1.15;font-weight:700;}
+.rd-hero p{margin:4px 0 0;font-size:1.2rem;}
+.rd-hero label{flex-basis:100%;font-size:1.25rem;margin:30px 0 0;}
+body.rd.is-welcome .composer{order:3;position:static;margin:0;background:var(--nw-primair);padding:12px var(--nw-zijkant) 60px;border-bottom-right-radius:96px;}
+body.rd.is-welcome .composer-pill{border-color:#fff;box-shadow:none;}
+body.rd.is-welcome .composer-inner{max-width:none;margin:0;}
+body.rd.is-welcome .composer::after{content:"Leo zoekt op NederlandWereldwijd.nl en neemt de tekst letterlijk over.";display:block;color:#fff;font-size:.85rem;margin-top:10px;}
+body.rd.is-welcome .conversation{order:5;flex:0 0 auto;margin:0;padding:36px var(--nw-zijkant) 40px;overflow:visible;}
+body.rd.is-welcome .rd-voet{display:flex;order:6;margin-top:auto;align-items:center;gap:16px;background:var(--nw-primair);color:#fff;
+  padding:24px var(--nw-zijkant);border-top-right-radius:56px;font-size:1.55rem;font-weight:700;letter-spacing:-.01em;}
+.rd-voet img{width:58px;height:58px;}
+body.rd .welcome{max-width:none;margin:0 0 4px;text-align:left;font-size:1rem;color:var(--nw-grijs-donker);}
+body.rd .welcome .welcome-logo,body.rd .welcome strong,body.rd .welcome .hint{display:none;}
+body.rd .samples{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;max-width:none;margin:0;border-top:1px solid var(--nw-grijs);padding-top:22px;justify-content:stretch;}
+body.rd .samples::before{content:"Veelgestelde vragen";grid-column:1/-1;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:#000;margin-bottom:4px;}
+body.rd .samples button{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='13' fill='%23007bc7'/%3E%3Cpath fill='%23fff' d='M14.2 7.6 13 8.8l3.3 3.3H6v1.8h10.3L13 17.2l1.2 1.2 5.4-5.4z'/%3E%3C/svg%3E") no-repeat 0 1px/26px 26px;
+  border:0;border-radius:0;padding:2px 0 2px 38px;text-align:left;font-size:1.05rem;line-height:1.4;color:var(--nw-primair);transform:none;}
+body.rd .samples button:hover{background-color:transparent;text-decoration:underline;text-underline-offset:4px;transform:none;}
+
+/* Gesprek: tijdlijn met genummerde vragen */
+body.rd .conversation{padding:36px var(--nw-zijkant) 20px;}
+body.rd #conv{counter-reset:rdbeurt;}
+body.rd .turn{counter-increment:rdbeurt;position:relative;max-width:none;margin:0 0 28px;padding-left:56px;}
+body.rd .turn::before{content:counter(rdbeurt);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;border:2px solid var(--nw-primair);
+  background:#fff;color:var(--nw-primair);font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center;box-sizing:border-box;}
+body.rd .turn:last-child::before{background:var(--nw-primair);color:#fff;}
+body.rd .turn:not(:last-child)::after{content:"";position:absolute;left:16px;top:40px;bottom:-26px;width:2px;background:var(--nw-rand);}
+body.rd .row.user{justify-content:flex-start;align-items:flex-start;margin-bottom:22px;}
+body.rd .vraagblok{align-items:flex-start;max-width:100%;}
+body.rd .bubble.vraag{background:none;color:#000;font-weight:400;font-size:1.6rem;line-height:1.25;padding:0 0 2px 26px;border-left:3px solid var(--nw-oranje);border-radius:0;max-width:100%;}
+body.rd .bubble.vraag::before{content:"Vraag van de burger";display:block;color:var(--nw-oranje-tekst);font-size:1.05rem;line-height:1.4;margin-bottom:2px;}
+body.rd .turn+.turn .bubble.vraag::before{content:"Vervolgvraag";}
+body.rd .vraagblok:has(.gesproken) .bubble.vraag::before{content:"Gehoord in het gesprek";}
+body.rd .gesproken,body.rd .via-pagina{text-align:left;margin:6px 0 0 29px;font-size:.85rem;color:var(--nw-grijs);}
+body.rd .vraag-aanpassen{order:2;margin:20px 0 0 10px;border-radius:3px;}
+body.rd .row.bot .avatar{display:none;}
+body.rd .row.bot .slot{flex:1;min-width:0;}
+body.rd .bubble.antwoord{background:#fff;border:0;border-left:6px solid var(--nw-primair);border-radius:0;max-width:100%;padding:24px 30px;box-shadow:none;}
+body.rd .bubble.antwoord.intern{background:#fff;border:0;border-left:6px solid var(--nw-oranje);}
+body.rd .slot>.bubble+.bubble{margin-top:14px;}
+body.rd .bel-kop{font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nw-primair);margin-bottom:14px;}
+body.rd .intern .bel-kop{color:var(--nw-oranje-tekst);}
+body.rd .intern-chip{border-radius:11px;}
+body.rd .restated-sub{font-size:.95rem;color:var(--nw-grijs-donker);}
+body.rd .intro,body.rd .brug{font-size:1.02rem;color:#000;}
+body.rd .brug{font-style:italic;color:var(--nw-grijs-donker);}
+body.rd .ans-ai{border-left-color:var(--nw-rand);}
+body.rd .cite-body{background:transparent;border-left:3px solid var(--nw-lichtblauw);border-radius:0;padding:4px 40px 4px 18px;}
+body.rd .cite-body.clickable-cite:hover{background:var(--nw-grond);}
+body.rd .passage.unverified .cite-body{border-left-color:var(--nw-oranje);background:transparent;}
+body.rd .cite-h,body.rd .gen-kop,body.rd .cite-kop,body.rd .stap-titel,body.rd .keuze-vraag,body.rd .uv-vraag,body.rd .alt-titel{color:#000;}
+body.rd .cite-h{font-size:1.15rem;}
+body.rd .cite-tabel th,body.rd .gen-tabel th{color:#000;border-bottom:2px solid #000;}
+body.rd .cite-tabel td,body.rd .gen-tabel td{border-bottom-color:var(--nw-rand);}
+body.rd .cite-lijst li::marker,body.rd .gen-lijst li::marker{color:var(--nw-primair);}
+body.rd .sectiepad{color:var(--nw-grijs);}
+/* bronnummers: blauwe rondjes; erop klikken toont de bron */
+body.rd .cite-chip{background:var(--nw-primair);color:#fff;border:0;border-radius:12px;min-width:22px;height:22px;padding:0 6px;font-size:.75rem;vertical-align:2px;}
+body.rd .cite-chip:hover{background:var(--nw-hover);color:#fff;}
+body.rd .src-card{border:0;background:transparent;border-radius:0;padding:2px 0;margin:8px 0 2px 21px;}
+body.rd .src-card:hover{background:transparent;}
+body.rd .src-card .src-title{color:var(--nw-primair);font-size:.92rem;text-decoration:underline;text-underline-offset:3px;}
+body.rd .src-card:hover .src-title{text-decoration-thickness:2px;}
+body.rd .src-card.actief{box-shadow:none;}
+body.rd .src-badge{width:22px;height:22px;background:var(--nw-primair);}
+body.rd .bronkaart{border-radius:0;border-color:var(--nw-rand);}
+body.rd .bronkaart h4{color:#000;}
+body.rd .letop{border-radius:0;}
+/* keuzes, uitvragen, stappen */
+body.rd .keuzeblok,body.rd .uitvraag,body.rd .stappenplan{border:0;background:var(--nw-grond);border-radius:0;padding:16px 18px;}
+body.rd .keuze-optie,body.rd .open-rij,body.rd .alt-knop,body.rd .sp-knop{border-radius:3px;}
+body.rd .keuze-optie{border:1px solid var(--nw-rand);color:var(--nw-primair);}
+body.rd .keuze-optie:hover{border-color:var(--nw-primair);background:#fff;}
+body.rd .keuze-optie[aria-pressed="true"]{border-color:var(--nw-primair);background:var(--nw-blauw-zacht);}
+body.rd .keuze-optie[aria-pressed="true"] .keuze-rond{border-color:var(--nw-primair);background:var(--nw-primair);}
+body.rd .keuze-actie{color:var(--nw-primair);}
+body.rd .uv-combo input,body.rd .uv-tekst{border:1px solid var(--nw-grijs);border-radius:2px;}
+body.rd .uv-knop,body.rd .sp-knop.hoofd{background:var(--nw-primair);border-color:var(--nw-primair);border-radius:3px;}
+body.rd .uv-knop:hover,body.rd .sp-knop.hoofd:hover{background:var(--nw-hover);border-color:var(--nw-hover);}
+body.rd .sp-nr{border-color:var(--nw-primair);color:var(--nw-primair);}
+body.rd .stap-voortgang span.aan{background:var(--nw-primair);}
+body.rd .terugval{border-radius:0;}
+/* voet van het antwoord */
+body.rd .answer-footer{border-top-color:var(--nw-lijn);}
+body.rd .intern .answer-footer{border-top-color:var(--nw-lijn);}
+body.rd .act-btn{border-radius:3px;border:2px solid var(--nw-primair);color:var(--nw-primair);padding:9px 18px;font-size:.98rem;font-weight:700;}
+body.rd .act-btn:hover{background:var(--nw-grond);}
+body.rd .act-btn.copy-answer{background:var(--nw-primair);color:#fff;}
+body.rd .act-btn.copy-answer:hover{background:var(--nw-hover);border-color:var(--nw-hover);}
+body.rd .act-btn.ok{background:#39870c;border-color:#39870c;color:#fff;}
+body.rd .feedback{font-size:.92rem;color:var(--nw-grijs);gap:8px;}
+body.rd .fb-btn,body.rd .intern .fb-btn:not(.sel-up):not(.sel-down){width:44px;height:44px;border:0;border-radius:3px;background:var(--nw-grond);color:var(--nw-lint);}
+body.rd .fb-btn:hover,body.rd .intern .fb-btn:not(.sel-up):not(.sel-down):hover{background:var(--nw-blauw-zacht);}
+body.rd .fb-btn.sel-up{background:#39870c;color:#fff;}
+body.rd .fb-btn.sel-down{background:#d52b1e;color:#fff;}
+body.rd .fb-panel,body.rd .b1-panel{border-radius:0;}
+body.rd .fbp-ok{border-radius:3px;background:var(--nw-primair);}
+
+/* ingeklapte eerdere vragen: één regel, klik om het antwoord te tonen */
+body.rd .turn.rd-dicht .row.bot{display:none;}
+body.rd .turn.rd-dicht .row.user,body.rd .turn.rd-open .row.user{cursor:pointer;}
+body.rd .turn.rd-dicht .row.user{background:#fff;border-left:3px solid var(--nw-oranje);padding:12px 18px;margin:0;align-items:center;}
+body.rd .turn.rd-dicht .vraagblok{flex:1;min-width:0;}
+body.rd .turn.rd-dicht .bubble.vraag{flex:1;min-width:0;border:0;padding:0;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+body.rd .turn.rd-dicht .bubble.vraag::before{font-size:.85rem;}
+body.rd .turn.rd-dicht .gesproken,body.rd .turn.rd-dicht .via-pagina,body.rd .turn.rd-dicht .vraag-aanpassen{display:none;}
+body.rd .turn.rd-dicht .row.user::after,body.rd .turn.rd-open .row.user::after{content:"Toon antwoord";margin-left:auto;padding-left:16px;color:var(--nw-primair);font-weight:700;font-size:.92rem;white-space:nowrap;}
+body.rd .turn.rd-open .row.user::after{content:"Inklappen";align-self:flex-start;margin-top:4px;}
+
+/* invoer onderaan */
+body.rd .composer{background:linear-gradient(to top,var(--nw-grond) 72%,rgba(241,250,255,0));padding:22px var(--nw-zijkant) 18px;}
+body.rd:not(.is-welcome) .composer-inner{max-width:none;margin:0 0 0 56px;}
+body.rd .composer-pill{border:1px solid var(--nw-grijs);border-radius:3px;min-height:64px;padding:0 8px 0 20px;gap:4px;box-shadow:0 6px 24px rgba(21,66,115,.10);}
+body.rd .composer-pill:focus-within{outline:3px solid var(--nw-focus);outline-offset:2px;border-color:var(--nw-grijs);box-shadow:0 6px 24px rgba(21,66,115,.10);}
+body.rd .composer input{font-size:1.08rem;color:#000;min-width:0;}
+body.rd .composer input:focus-visible{outline:none;}
+body.rd .mic-btn,body.rd .send-btn{width:48px;height:48px;border-radius:3px;background:transparent;color:var(--nw-primair);}
+body.rd .mic-btn:hover,body.rd .send-btn:hover:not(:disabled){background:var(--nw-grond);color:var(--nw-hover);}
+body.rd .send-btn:disabled{background:transparent;color:var(--nw-rand);}
+body.rd .send-btn.stoppen{background:transparent;color:var(--nw-grijs);}
+body.rd .pill-btn{border:0;border-radius:3px;background:transparent;color:var(--nw-primair);font-weight:700;height:48px;}
+body.rd .pill-btn:hover{background:var(--nw-grond);color:var(--nw-hover);}
+body.rd .ctxbar{background:transparent;padding:0;margin:0 0 10px;font-size:.9rem;}
+body.rd .ctx-label{color:var(--nw-grijs-donker);font-weight:400;}
+body.rd .ctx-chip{background:#fff;border-color:var(--nw-lichtblauw);color:#000;}
+body.rd .ctx-chip button:hover{background:var(--nw-grond);}
+body.rd .ctx-veld{color:var(--nw-grijs);}
+/* luistermodus: de invoer wordt een opnamebalk */
+body.rd.spraak-aan .composer-pill{border:1.5px solid #d52b1e;box-shadow:0 6px 24px rgba(213,43,30,.10);padding-left:16px;gap:12px;}
+body.rd.spraak-laadt .composer-pill{border:1.5px solid var(--nw-primair);background:#fff;padding-left:16px;gap:12px;}
+body.rd.spraak-aan .spraak-status{color:#d52b1e;font-weight:700;font-size:1rem;align-items:center;gap:10px;}
+body.rd.spraak-aan .spraak-status::before{content:"";width:14px;height:14px;border-radius:50%;background:#d52b1e;flex:0 0 14px;animation:rdpuls 1.4s infinite;}
+@keyframes rdpuls{0%{box-shadow:0 0 0 0 rgba(213,43,30,.5);}70%{box-shadow:0 0 0 10px rgba(213,43,30,0);}100%{box-shadow:0 0 0 0 rgba(213,43,30,0);}}
+@media (prefers-reduced-motion:reduce){body.rd.spraak-aan .spraak-status::before{animation:none;}}
+body.rd.spraak-laadt .spraak-status{color:var(--nw-primair);font-weight:700;}
+body.rd .spraak-live{font-size:1rem;color:var(--nw-grijs);}
+body.rd .spraak-live .nieuw{color:#000;}
+body.rd .spraak-tijd{font-size:.9rem;color:var(--nw-grijs);}
+body.rd .spraak-meter{height:6px;background:var(--nw-blauw-zacht);}
+body.rd .spraak-meter i{background:var(--nw-primair);}
+body.rd .spraak-btn{height:46px;border-radius:3px;background:var(--nw-primair);font-size:1rem;font-weight:700;padding:0 20px;}
+body.rd .spraak-btn:hover{background:var(--nw-hover);}
+body.rd .spraak-btn.stil{background:#fff;color:#d52b1e;border:2px solid #d52b1e;}
+body.rd .spraak-btn.stil:hover{background:#fdecea;}
+body.rd .mic-btn.rec{background:#fdecea;color:#d52b1e;}
+/* bronpaneel */
+body.rd .viewer-open{border-radius:3px;color:var(--nw-primair);}
+body.rd .viewer-title,body.rd .viewer-body .vh{color:#000;}
+body.rd .viewer-close{border-radius:3px;}
+
+@media (max-width:760px){
+  body.rd{--nw-zijkant:16px;}
+  body.rd .chat-topbar{min-height:68px;border-bottom-right-radius:32px;flex-wrap:nowrap;}
+  body.rd .brand-logo{width:44px;height:44px;flex-basis:44px;}
+  body.rd .brand-text h1{font-size:1.1rem;}
+  body.rd .rd-tag{display:none;}
+  .rd-hero img{width:64px;height:64px;}
+  .rd-hero h2{font-size:1.6rem;}
+  .rd-hero p{font-size:1rem;}
+  .rd-hero label{font-size:1.1rem;margin-top:18px;}
+  body.rd.is-welcome .composer{border-bottom-right-radius:48px;padding-bottom:40px;}
+  body.rd .samples{grid-template-columns:1fr;}
+  body.rd .turn{padding-left:0;}
+  body.rd .turn::before,body.rd .turn::after{display:none;}
+  body.rd:not(.is-welcome) .composer-inner{margin-left:0;}
+  body.rd .bubble.vraag{font-size:1.3rem;padding-left:16px;}
+  body.rd .bubble.antwoord{padding:18px 16px;}
+  body.rd .gesproken,body.rd .via-pagina{margin-left:19px;}
+  body.rd .rd-voet{font-size:1.2rem;}
+  .rd-voet img{width:44px;height:44px;}
+  body.rd.spraak-aan .composer-pill{flex-wrap:wrap;padding:10px;}
+  body.rd .spraak-live{order:5;flex-basis:100%;}
+  body.rd .composer-pill{padding-left:14px;}
+  body.rd .mic-btn,body.rd .send-btn,body.rd .pill-btn{width:44px;padding:0;}
+}
 </style>
 </head>
 <body class="is-welcome">
+<script>/* redesign: standaard aan, uit via het vinkje in de instellingen */try{if(localStorage.getItem("vk_redesign")!=="0")document.body.classList.add("rd");}catch(e){document.body.classList.add("rd");}</script>
 <div class="layout">
   <div class="chat">
     <div class="chat-topbar">
       <img class="brand-logo" src="assets/avatar.png" alt="" onerror="this.style.display='none'" />
       <div class="brand-text">
-        <h1>Leo <span class="brand-sub">(voorlichter assistent)</span></h1>
+        <h1>Leo <span class="brand-sub">(voorlichter assistent)</span><span class="rd-alleen rd-tag"> · jouw voorlichtersassistent</span></h1>
         <p>· NederlandWereldwijd — testomgeving</p>
       </div>
       <div class="topbar-spacer"></div>
@@ -595,6 +819,10 @@ body.viewer-active .viewer{width:min(560px,94vw);}
       <input id="proxyurl" type="url" hidden placeholder="Adres van je NVIDIA-doorgeefluik, bv. https://nim.jouwnaam.workers.dev" title="NVIDIA staat aanroepen vanuit de browser niet toe; het doorgeefluik (proxy/nvidia-nim-worker.js in de repo) geeft ze door" />
       <span class="status" id="keystatus"></span>
       <span class="status" id="semstatus">zoeken laden…</span>
+      <label class="spraak-optie rd-optie" title="Nieuw ontwerp in de rijkshuisstijl. Uitvinken toont het oude ontwerp."><input type="checkbox" id="redesign"> redesign</label>
+      <label class="spraak-optie rd-alleen" title="Kies het lettertypebestand (woff2/ttf) dat jullie mogen gebruiken. Het blijft alleen in deze browser op deze computer en staat niet in GitHub.">huisletter <input type="file" id="rd-font" accept=".woff2,.woff,.ttf,.otf" multiple></label>
+      <span class="status rd-alleen" id="rd-font-status"></span>
+      <button type="button" class="fb-export rd-alleen" id="rd-font-weg" hidden>huisletter verwijderen</button>
       <span class="status build" id="buildstatus" title="Versie van de app — gebruik dit om te zien of je de nieuwste versie geladen hebt"></span>
       <button type="button" id="lokaal-dl" class="lokaal-btn" hidden></button>
       <label class="spraak-optie lokaal-optie" id="kernen-optie" hidden title="Laat het processor-model alle kernen gebruiken. Hiervoor moet de pagina eenmalig herladen worden."><input type="checkbox" id="meer-kernen"> meerdere kernen gebruiken</label>
@@ -613,6 +841,7 @@ body.viewer-active .viewer{width:min(560px,94vw);}
       <label class="spraak-optie" title="Alleen nodig om te controleren of u goed verstaan wordt"><input type="checkbox" id="spraak-tekst"> gesprekstekst tonen tijdens spraak</label>
       <button type="button" class="fb-export" id="fb-export" title="Download de lokaal opgeslagen feedback en gemiste vragen als CSV">feedback exporteren ↓</button>
     </div>
+    <section class="rd-hero" aria-label="Welkom"><img src="assets/leo-wit.png" alt=""><div><h2>Leo</h2><p>Jouw voorlichtersassistent</p></div><label for="input">Welke vraag heeft de burger?</label></section>
     <main class="conversation" id="conv">
       <p class="empty welcome" id="loadmsg">Corpus laden…</p>
       <div class="samples" id="samples"></div>
@@ -622,8 +851,8 @@ body.viewer-active .viewer{width:min(560px,94vw);}
         <div class="ctxbar" id="ctxbar" hidden></div>
         <div class="composer-pill">
           <input id="input" type="text" placeholder="Typ hier de vraag van de burger…" autocomplete="off" autofocus />
-          <button type="button" id="mic" class="mic-btn" title="Start luistermodus (spraak → automatisch passende antwoorden)" aria-label="Luistermodus starten" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-          <button type="submit" id="send" class="send-btn" disabled title="Zoeken" aria-label="Zoeken"><svg class="ico-send" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg><svg class="ico-stop" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+          <button type="button" id="mic" class="mic-btn" title="Start luistermodus (spraak → automatisch passende antwoorden)" aria-label="Luistermodus starten" hidden><svg class="i-rd" viewBox="0 0 64 64" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M46,24.5c-1.1,0-2,.4-2,1.5v7c0,7-6.02,12.62-13.16,11.94-6.22-.58-10.84-6.05-10.84-12.3v-6.65c0-1.1-.9-1.5-2-1.5s-2,.4-2,1.5v6.54c0,7.85,5.5,14.7,13,16.16v5.2l3.73,.74c.32,.1,.27,.31,.25,.36h-5.98c-2.76,0-5,2.24-5,5h20c0-2.76-2.24-5-5-5h-2v-6.3c7.39-1.41,13-7.91,13-15.7v-7c0-1.1-.9-1.5-2-1.5"/><path d="M32,43c5.52,0,10-4.48,10-10v-8h-9c-.55,0-1-.45-1-1s.45-1,1-1h9v-3h-9c-.55,0-1-.45-1-1s.45-1,1-1h9v-3h-9c-.55,0-1-.45-1-1s.45-1,1-1h8.8c-.93-4.56-4.96-8-9.8-8-5.52,0-10,4.48-10,10v18c0,5.52,4.48,10,10,10"/></svg><svg class="i-oud" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button type="submit" id="send" class="send-btn" disabled title="Zoeken" aria-label="Zoeken"><svg class="ico-send i-rd" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="m20.59,17.77l-4.54-4.53c.52-.96.81-2.07.81-3.24,0-3.78-3.07-6.85-6.85-6.85s-6.85,3.07-6.85,6.85,3.07,6.85,6.85,6.85c1.15,0,2.24-.29,3.2-.8l4.55,4.55c.71.71,1.87.71,2.58,0l.25-.25c.71-.71.71-1.87,0-2.58m-14.72-7.77c0-2.29,1.86-4.15,4.15-4.15s4.15,1.86,4.15,4.15-1.86,4.15-4.15,4.15-4.15-1.86-4.15-4.15"/></svg><svg class="ico-send i-oud" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg><svg class="ico-stop" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
           <span class="spraak-el spraak-status" id="spraak-status" hidden>Luistert mee…</span>
           <span class="spraak-el spraak-live" id="spraak-live" hidden></span>
           <span class="spraak-el spraak-meter" id="spraak-meter" hidden><i style="width:0"></i></span>
@@ -631,10 +860,11 @@ body.viewer-active .viewer{width:min(560px,94vw);}
           <span class="spraak-el spraak-tijd" id="spraak-tijd" hidden></span>
           <button type="button" id="spraak-antwoord" class="spraak-el spraak-btn" hidden>Geef antwoord</button>
           <button type="button" id="spraak-stop" class="spraak-el spraak-btn stil" hidden>Stop</button>
-          <button type="button" id="reset" class="pill-btn" title="Begin een nieuw gesprek zonder de context van de vorige vragen" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span class="btn-label">Nieuw gesprek</span></button>
+          <button type="button" id="reset" class="pill-btn" title="Begin een nieuw gesprek zonder de context van de vorige vragen" hidden><svg class="i-rd" viewBox="0 0 64 64" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="m50.63,32c0,6.64-3.51,12.85-9.35,16.2-8.93,5.11-20.36,2.01-25.47-6.92-5.11-8.93-2.01-20.36,6.92-25.47,7.11-4.07,16.07-2.87,21.93,2.55l-4.85.57c-1.01.12-1.78.95-1.83,1.95-.05,1.01.63,1.91,1.62,2.14l13.85,3.12c.62.14,1.26,0,1.75-.4.49-.39.78-.99.78-1.62v-14.19c0-1.01-.74-1.88-1.74-2.05-1-.17-1.97.4-2.31,1.36l-1.31,3.73c-8.38-8.16-21.52-10.02-31.87-4.09C5.99,16.17,1.56,32.49,8.86,45.25c4.92,8.59,13.93,13.41,23.18,13.41,4.49,0,9.04-1.13,13.2-3.52,8.35-4.78,13.36-13.65,13.36-23.14h-7.98Z"/></svg><svg class="i-oud" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span class="btn-label">Nieuw gesprek</span></button>
         </div>
       </div>
     </form>
+    <footer class="rd-voet"><img src="assets/nww-wereldbol-wit.svg" alt="">NederlandWereldwijd</footer>
   </div>
 </div>
 <aside class="viewer" id="viewer" aria-hidden="true" aria-label="Bronpagina">
@@ -2833,6 +3063,66 @@ function loadKey(){keyInput.value=localStorage.getItem("apikey_"+provSel.value)|
     d.onchange=()=>{DEMOMODUS=d.checked;try{localStorage.setItem("vk_demomodus",DEMOMODUS?"1":"0");}catch(e){}};
   }
 }
+// ---- Redesign (rijkshuisstijl) aan/uit. Standaard aan; de klasse "rd" op body is al gezet
+// door het scriptje direct na <body>, zodat het oude ontwerp niet eerst even zichtbaar is. ----
+{
+  const LEO_OUD="assets/avatar.png",LEO_RD="assets/leo-wit.png";
+  const zetLogo=on=>document.querySelectorAll(".brand-logo").forEach(i=>{i.src=on?LEO_RD:LEO_OUD;});
+  const rd=document.getElementById("redesign");
+  if(rd){
+    rd.checked=document.body.classList.contains("rd");
+    rd.onchange=()=>{
+      document.body.classList.toggle("rd",rd.checked);zetLogo(rd.checked);
+      try{localStorage.setItem("vk_redesign",rd.checked?"1":"0");}catch(e){}
+    };
+  }
+  zetLogo(document.body.classList.contains("rd"));
+  // Eerdere vragen klappen in tot één regel zodra er een nieuwe vraag bij komt; de nieuwste blijft
+  // open. Een klik op een ingeklapte vraag toont het antwoord weer. Werkt alleen in de redesign:
+  // in het oude ontwerp doen de klassen niets.
+  const beurten=()=>[...conv.querySelectorAll(":scope>.turn")];
+  new MutationObserver(()=>{
+    const t=beurten();
+    t.forEach((a,i)=>{if(i<t.length-1&&!a.dataset.rdGezien){a.dataset.rdGezien="1";a.classList.add("rd-dicht");}});
+  }).observe(conv,{childList:true});
+  conv.addEventListener("click",e=>{
+    if(!document.body.classList.contains("rd"))return;
+    const rij=e.target.closest(".turn>.row.user");if(!rij||e.target.closest("button,a"))return;
+    const a=rij.parentElement,t=beurten();if(a===t[t.length-1])return;
+    const dicht=a.classList.toggle("rd-dicht");a.classList.toggle("rd-open",!dicht);
+  });
+}
+// ---- Huisletter: het lettertype staat bewust NIET in de repo (alleen voor intern gebruik).
+// Wie het bestand heeft, kiest het één keer in de instellingen; het blijft in deze browser
+// (IndexedDB) en wordt bij elke start geladen. Zonder bestand valt de app terug op Source Sans. ----
+{
+  const inp=document.getElementById("rd-font"),st=document.getElementById("rd-font-status"),weg=document.getElementById("rd-font-weg");
+  const db=()=>new Promise((ok,nee)=>{const r=indexedDB.open("leo-huisletter",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>ok(r.result);r.onerror=()=>nee(r.error);});
+  const alle=async()=>{const d=await db();return new Promise(ok=>{const r=d.transaction("f").objectStore("f").getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>ok([]);});};
+  const melding=n=>{if(st)st.textContent=n?"huisletter geladen ✓":"huisletter: niet geladen (standaardletter)";if(weg)weg.hidden=!n;};
+  const laad=async()=>{
+    try{
+      const f=await alle();let n=0;
+      for(const x of f){try{const ff=new FontFace("Huisletter",x.buf,{weight:"200 800",style:x.italic?"italic":"normal"});await ff.load();document.fonts.add(ff);n++;}catch(e){}}
+      melding(n);
+    }catch(e){melding(0);}
+  };
+  if(inp)inp.onchange=async()=>{
+    try{
+      const d=await db();
+      for(const file of inp.files){
+        const buf=await file.arrayBuffer();
+        await new Promise((ok,nee)=>{const tx=d.transaction("f","readwrite");tx.objectStore("f").put({buf,italic:/italic/i.test(file.name)},file.name);tx.oncomplete=ok;tx.onerror=()=>nee(tx.error);});
+      }
+      inp.value="";await laad();
+    }catch(e){if(st)st.textContent="huisletter laden mislukt: "+e.message;}
+  };
+  if(weg)weg.onclick=async()=>{
+    try{const d=await db();await new Promise(ok=>{const tx=d.transaction("f","readwrite");tx.objectStore("f").clear();tx.oncomplete=ok;});}catch(e){}
+    location.reload();
+  };
+  if("indexedDB" in window&&"FontFace" in window)laad();else melding(0);
+}
 // ---- Lokaal model beheren: eerst downloaden, dan pas gebruiken ----
 // Zonder deze knop begon de download pas bij de eerste vraag, en dan sta je met een klant aan
 // de lijn 800 MB te wachten zonder dat je dat had zien aankomen.
@@ -2939,7 +3229,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 166";
+const APP_VERSION="build 167";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
 
@@ -5554,8 +5844,8 @@ function brontegel(cit,nummer,i){
 function numberedSourceList(items){return `<ol class="srclist">${items.map(s=>`<li><a href="${s.url}" target="_blank" rel="noreferrer">${escapeHtml(s.title)}</a></li>`).join("")}</ol>`;}
 // Duimpjes als lijnicoon in de kleur van de knop, niet als gele emoji: zo passen ze bij de witte
 // en bij de oranje bel, en kleurt een gekozen duim groen of rood mee.
-const ICON_DUIM_OP='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
-const ICON_DUIM_NEER='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>';
+const ICON_DUIM_OP='<svg class="i-rd" viewBox="0 0 64 64" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M54.29,31.29c1.29-.96,2.38-1.96,2.53-4.02,.18-2.51-1.99-4.26-4.57-4.26h-12.67c-.69,0-1.17-.69-.94-1.34,1.66-4.7,2.07-6.75,2.15-11.05,.06-3.56-1.37-5.36-2.74-5.58-1.34-.21-2.31,.59-2.76,2.7-1.13,5.25-3.62,11.46-6.9,15.44-2.35,2.85-5.44,4.12-8.39,4.62-.44,3.81-1.28,11.06-1.35,11.49-.09,.55-.56,.46-.65,.42v-11.68s-.04-1.02-1-1.02H7v26h10c.55,0,1-.45,1-1v-4h3.58c5.83,0,3.75,4.66,15.17,4.82,2.96,.04,8.7,.43,12.26-.75,3.33-1.1,4.08-4.05,3.01-5.78,1.01-.5,2.65-1.75,2.9-3.91,.25-2.21-1.59-3.45-1.59-3.45,.06-.07,2.73-1.03,2.84-3.92,.08-2.33-1.88-3.71-1.88-3.71"/></svg><svg class="i-oud" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+const ICON_DUIM_NEER='<svg class="i-rd" viewBox="0 0 64 64" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M54.29,32.71s1.96-1.38,1.88-3.71c-.1-2.89-2.78-3.85-2.84-3.92,0,0,1.84-1.24,1.59-3.45-.25-2.17-1.89-3.42-2.9-3.91,1.07-1.74,.32-4.68-3.01-5.78-3.55-1.18-9.3-.79-12.26-.75-11.42,.16-9.34,4.82-15.17,4.82h-3.58v-4c0-.55-.45-1-1-1H7v26h10c.96,0,1-1.02,1-1.02v-11.68c.09-.03,.56-.13,.65,.42,.07,.42,.91,7.68,1.35,11.49,2.95,.49,6.04,1.76,8.39,4.61,3.28,3.98,5.77,10.19,6.9,15.44,.45,2.11,1.43,2.91,2.76,2.7,1.37-.22,2.8-2.02,2.74-5.58-.08-4.3-.49-6.35-2.15-11.05-.23-.65,.25-1.34,.94-1.34h12.67c2.58,0,4.75-1.75,4.57-4.26-.15-2.07-1.24-3.07-2.53-4.03"/></svg><svg class="i-oud" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>';
 const FEEDBACK_HTML=`<span class="feedback">Klopt dit?<button class="fb-btn fb-up" title="Ja, bruikbaar" aria-label="Goed antwoord">${ICON_DUIM_OP}</button><button class="fb-btn fb-down" title="Nee, niet goed" aria-label="Niet goed">${ICON_DUIM_NEER}</button></span>`;
 const ICON_COPY='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
 const ICON_OK='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
