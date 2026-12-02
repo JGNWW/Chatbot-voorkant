@@ -629,7 +629,7 @@ body.rd.is-welcome .rd-hero{display:flex;order:2;flex-wrap:wrap;align-items:cent
 body.rd.is-welcome .composer{order:3;position:static;margin:0;background:var(--nw-primair);padding:12px var(--nw-zijkant) 60px;border-bottom-right-radius:96px;}
 body.rd.is-welcome .composer-pill{border-color:#fff;box-shadow:none;}
 body.rd.is-welcome .composer-inner{max-width:none;margin:0;}
-body.rd.is-welcome .composer::after{content:"Leo zoekt op NederlandWereldwijd.nl en neemt de tekst letterlijk over.";display:block;color:#fff;font-size:.85rem;margin-top:10px;}
+body.rd.is-welcome .composer::after{content:"Leo zoekt met AI, maar de antwoorden komen letterlijk van de (voorlichters)website.";display:block;color:#fff;font-size:.85rem;margin-top:10px;}
 body.rd.is-welcome .conversation{order:5;flex:0 0 auto;margin:0;padding:36px var(--nw-zijkant) 40px;overflow:visible;}
 body.rd.is-welcome .rd-voet{display:flex;order:6;margin-top:auto;align-items:center;gap:16px;background:var(--nw-primair);color:#fff;
   padding:24px var(--nw-zijkant);border-top-right-radius:56px;font-size:1.55rem;font-weight:700;letter-spacing:-.01em;}
@@ -3206,7 +3206,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 169";
+const APP_VERSION="build 170";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
 
