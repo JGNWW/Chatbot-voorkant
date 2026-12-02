@@ -739,6 +739,8 @@ body.rd button.rd-bron:hover .rd-bron-titel{text-decoration:underline;text-under
 body.rd .rd-bron-meta{display:block;font-size:.85rem;color:var(--nw-grijs-donker);margin-top:2px;}
 body.rd .rd-bron.intern{color:var(--nw-oranje-tekst);cursor:default;}
 body.rd .rd-bron.intern .rd-rondpijl{color:var(--nw-oranje-tekst);}
+/* meettijden onder het antwoord alleen als "meettijden tonen" aan staat */
+body.rd:not(.toon-tijden) .meting{display:none;}
 /* ingeklapte eerdere vragen: één regel, klik om het antwoord te tonen */
 body.rd .turn.rd-dicht .row.bot{display:none;}
 body.rd .turn.rd-dicht .row.user,body.rd .turn.rd-open .row.user{cursor:pointer;}
@@ -822,7 +824,7 @@ body.rd .viewer-close{border-radius:3px;}
 </style>
 </head>
 <body class="is-welcome">
-<script>/* redesign: standaard aan, uit via het vinkje in de instellingen */try{if(localStorage.getItem("vk_redesign")!=="0")document.body.classList.add("rd");}catch(e){document.body.classList.add("rd");}</script>
+<script>/* redesign: standaard aan, uit via het vinkje in de instellingen */try{if(localStorage.getItem("vk_redesign")!=="0")document.body.classList.add("rd");}catch(e){document.body.classList.add("rd");}try{if(localStorage.getItem("vk_meettijden")==="1")document.body.classList.add("toon-tijden");}catch(e){}</script>
 <div class="layout">
   <div class="chat">
     <div class="chat-topbar">
@@ -844,6 +846,7 @@ body.rd .viewer-close{border-radius:3px;}
       <span class="status" id="keystatus"></span>
       <span class="status" id="semstatus">zoeken laden…</span>
       <label class="spraak-optie rd-optie" title="Nieuw ontwerp in de rijkshuisstijl. Uitvinken toont het oude ontwerp."><input type="checkbox" id="redesign"> redesign</label>
+      <label class="spraak-optie rd-alleen" title="Toon onder elk antwoord hoe lang de stappen duurden"><input type="checkbox" id="meettijden"> meettijden tonen</label>
       <a class="rd-alleen" href="over-leo.html" title="Uitleg van alle functies van Leo">over Leo en alle functies</a>
       <span class="status build" id="buildstatus" title="Versie van de app — gebruik dit om te zien of je de nieuwste versie geladen hebt"></span>
       <button type="button" id="lokaal-dl" class="lokaal-btn" hidden></button>
@@ -3147,6 +3150,14 @@ function rdBronnenLijst(slot,openCite){
   slot.appendChild(sec);
   sec.querySelectorAll("button.rd-bron").forEach(b=>b.onclick=()=>openCite(b));
 }
+// Meettijden onder het antwoord: in de redesign standaard verborgen, aan via de instellingen.
+{
+  const m=document.getElementById("meettijden");
+  if(m){
+    m.checked=document.body.classList.contains("toon-tijden");
+    m.onchange=()=>{document.body.classList.toggle("toon-tijden",m.checked);try{localStorage.setItem("vk_meettijden",m.checked?"1":"0");}catch(e){}};
+  }
+}
 // ---- Lokaal model beheren: eerst downloaden, dan pas gebruiken ----
 // Zonder deze knop begon de download pas bij de eerste vraag, en dan sta je met een klant aan
 // de lijn 800 MB te wachten zonder dat je dat had zien aankomen.
@@ -3253,7 +3264,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 173";
+const APP_VERSION="build 174";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
 
