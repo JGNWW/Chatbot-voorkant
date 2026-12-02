@@ -650,6 +650,10 @@ body.rd .samples button:hover{background-color:transparent;text-decoration:under
 
 /* Gesprek: tijdlijn met genummerde vragen */
 body.rd .conversation{padding:36px var(--nw-zijkant) 20px;}
+/* De schuifbalk van het gesprek (Windows: ±17 px) maakt alleen het gesprek smaller. Altijd ruimte
+   ervoor houden (geen verspringen) en de rechtermarge met precies die breedte verkleinen, zodat het
+   antwoord op dezelfde lijn eindigt als de vaste vraagbalk en de zoekbalk. --rd-sb meet de app zelf. */
+body.rd:not(.is-welcome) .conversation{scrollbar-gutter:stable;padding-right:max(0px,calc(var(--nw-zijkant) - var(--rd-sb,0px)));}
 body.rd #conv{counter-reset:rdbeurt;}
 body.rd .turn{counter-increment:rdbeurt;position:relative;max-width:none;margin:0 0 28px;padding-left:56px;}
 body.rd .turn::before{content:counter(rdbeurt);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;border:2px solid var(--nw-primair);
@@ -3540,6 +3544,17 @@ function rdKopieMenu(slot,r){
   };
   document.querySelectorAll(".brand-logo, .rd-hero img").forEach(img=>img.addEventListener("mouseenter",()=>knipoog(img)));
 }
+// ---- Redesign: breedte van de schuifbalk van het gesprek meten (zie --rd-sb in de stijl) ----
+{
+  const meetSb=()=>{
+    if(document.body.classList.contains("is-welcome"))return;
+    const sb=Math.max(0,conv.offsetWidth-conv.clientWidth);
+    document.documentElement.style.setProperty("--rd-sb",sb+"px");
+  };
+  addEventListener("resize",meetSb);
+  new MutationObserver(meetSb).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  meetSb();
+}
 // ---- Lokaal model beheren: eerst downloaden, dan pas gebruiken ----
 // Zonder deze knop begon de download pas bij de eerste vraag, en dan sta je met een klant aan
 // de lijn 800 MB te wachten zonder dat je dat had zien aankomen.
@@ -3650,7 +3665,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 182";
+const APP_VERSION="build 183";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
