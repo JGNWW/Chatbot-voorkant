@@ -787,7 +787,6 @@ body.rd .rd-plus::before{left:1px;right:1px;top:7.5px;height:3px;}
 body.rd .rd-plus::after{top:1px;bottom:1px;left:7.5px;width:3px;}
 body.rd details[open]>summary .rd-plus::after{visibility:hidden;}
 body.rd .rd-vt{flex:1;min-width:0;}
-body.rd .rd-gec{flex:0 0 auto;align-self:center;font-size:.78rem;font-weight:700;background:var(--nw-focus);border-radius:2px;padding:1px 8px;}
 body.rd .viewer-body .vacc-body{padding:14px 0 6px 32px;}
 /* het citaat: het geel van de site, met een label erboven */
 /* Markering zoals Firefox een tekstfragment markeert: alleen achter de tekst, zonder rand eromheen,
@@ -854,6 +853,19 @@ body.rd .rd-kopie-menu button{display:block;width:100%;text-align:left;border:0;
 body.rd .rd-kopie-menu button:last-child{border-bottom:0;}
 body.rd .rd-kopie-menu button:hover,body.rd .rd-kopie-menu button:focus-visible{background:var(--nw-grond);}
 body.rd .rd-kopie-menu b{display:block;color:var(--nw-primair);}
+
+/* welkomstvenster bij het eerste bezoek */
+.welkom{border:0;border-left:6px solid var(--nw-primair);padding:22px 56px 22px 26px;width:min(440px,calc(100vw - 32px));max-width:none;background:#fff;color:#000;box-shadow:0 10px 30px rgba(21,66,115,.22);font-size:1rem;line-height:1.5;}
+body.rd .welkom:focus,body.rd .welkom:focus-visible{outline:none;}
+.welkom::backdrop{background:rgba(0,0,0,.35);}
+.welkom h2{margin:0 0 6px;font-size:1.15rem;color:var(--nw-lint);}
+.welkom p{margin:0;}
+body.rd .welkom p a{color:var(--nw-primair);font-weight:700;}
+.welkom-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;background:none;color:var(--nw-primair);font-size:1.2rem;font-weight:700;cursor:pointer;}
+.welkom-x:hover{background:var(--nw-grond);}
+body.rd .welkom-knop{display:inline-block;margin-top:16px;background:var(--nw-primair);color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:3px;}
+body.rd .welkom-knop:hover{background:var(--nw-hover);}
+.welkom :focus-visible{outline:3px solid var(--nw-focus);outline-offset:2px;}
 body.rd .rd-kopie-menu small{display:block;color:var(--nw-grijs);font-size:.82rem;}
 body.rd .rd-kopie-vb{display:block;margin-top:6px;font-size:.8rem;color:var(--nw-grijs-donker);white-space:pre-wrap;border-left:3px solid var(--nw-lichtblauw);padding-left:8px;max-height:7.5em;overflow:hidden;}
 
@@ -3645,16 +3657,18 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 189";
+const APP_VERSION="build 191";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
 
 // AI-instellingen achter het tandwiel. Standaard ingeklapt, maar open als er nog geen sleutel is.
+// Bij het allereerste bezoek niet: dan verschijnt alleen het welkomstvenster (zie onderaan).
 const settingsToggle=document.getElementById("settings-toggle"),keybar=document.getElementById("keybar");
 function setSettings(open){keybar.classList.toggle("hidden",!open);settingsToggle.setAttribute("aria-expanded",open?"true":"false");}
 settingsToggle.addEventListener("click",()=>setSettings(keybar.classList.contains("hidden")));
-setSettings(!aiKlaar());
+let EERSTE_BEZOEK=false;try{EERSTE_BEZOEK=!localStorage.getItem("vk_welkom_gezien");}catch(e){}
+setSettings(!aiKlaar()&&!EERSTE_BEZOEK);
 
 const inputEl=document.getElementById("input");
 function askText(t){inputEl.value=t;refreshComposer();document.getElementById("form").requestSubmit();}
@@ -7035,11 +7049,10 @@ function rdBronpaneel(body,titel){
     let n=el.nextElementSibling;el.replaceWith(blok);
     while(n&&n.matches("p.vp:not(.rd-stap), ul.vlijst, ol.vlijst")&&!/^let op:?$/i.test(n.textContent.trim())){const volg=n.nextElementSibling;blok.appendChild(n);n=volg;}
   });
-  // uitklappers: plus/min ervoor, en "geciteerd" als het citaat erin staat
+  // uitklappers: plus/min ervoor (de uitklapper met het citaat staat al open)
   body.querySelectorAll("details.vacc>summary").forEach(s=>{
     const t=document.createElement("span");t.className="rd-vt";while(s.firstChild)t.appendChild(s.firstChild);
     s.innerHTML='<span class="rd-plus" aria-hidden="true"></span>';s.appendChild(t);
-    if(s.parentNode.querySelector("mark.hl")){const g=document.createElement("span");g.className="rd-gec";g.textContent="geciteerd";s.appendChild(g);}
   });
   // label boven het (eerste) gemarkeerde stuk
   const hl=body.querySelector("mark.hl");
@@ -7068,6 +7081,28 @@ function closeViewer(){document.body.classList.remove("viewer-active");viewerEl.
 viewerClose.addEventListener("click",closeViewer);
 viewerBackdrop.addEventListener("click",closeViewer);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("viewer-active"))closeViewer();});
+</script>
+<dialog class="welkom" id="welkom" aria-labelledby="welkom-kop" tabindex="-1">
+  <button class="welkom-x" type="button" aria-label="Sluiten">✕</button>
+  <h2 id="welkom-kop">Welkom bij Leo</h2>
+  <p>Dit is de eerste keer dat je Leo gebruikt. Bekijk eerst <a href="over-leo.html">Over Leo</a>. Op deze pagina leer je hoe alles werkt.</p>
+  <a class="welkom-knop" href="over-leo.html">Naar Over Leo</a>
+</dialog>
+<script>
+// Welkomstvenster: alleen de eerste keer dat iemand Leo in deze browser opent.
+// Sluiten (kruisje, Esc, klik naast het venster) of naar Over Leo gaan telt als gezien.
+(()=>{
+  const d=document.getElementById("welkom");
+  if(!EERSTE_BEZOEK||!d||!d.showModal)return;
+  const gezien=()=>{try{localStorage.setItem("vk_welkom_gezien","1");}catch(e){}};
+  d.addEventListener("close",gezien);
+  d.querySelector(".welkom-x").addEventListener("click",()=>d.close());
+  d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
+  d.querySelectorAll("a").forEach(a=>a.addEventListener("click",gezien));
+  d.showModal();
+  d.focus(); // focus op het venster zelf: geen focusrand bij openen, Tab gaat naar het kruisje
+})();
 </script>
 </body>
 </html>
