@@ -787,7 +787,6 @@ body.rd .rd-plus::before{left:1px;right:1px;top:7.5px;height:3px;}
 body.rd .rd-plus::after{top:1px;bottom:1px;left:7.5px;width:3px;}
 body.rd details[open]>summary .rd-plus::after{visibility:hidden;}
 body.rd .rd-vt{flex:1;min-width:0;}
-body.rd .rd-gec{flex:0 0 auto;align-self:center;font-size:.78rem;font-weight:700;background:var(--nw-focus);border-radius:2px;padding:1px 8px;}
 body.rd .viewer-body .vacc-body{padding:14px 0 6px 32px;}
 /* het citaat: het geel van de site, met een label erboven */
 /* Markering zoals Firefox een tekstfragment markeert: alleen achter de tekst, zonder rand eromheen,
@@ -3645,7 +3644,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 189";
+const APP_VERSION="build 190";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
@@ -7035,11 +7034,10 @@ function rdBronpaneel(body,titel){
     let n=el.nextElementSibling;el.replaceWith(blok);
     while(n&&n.matches("p.vp:not(.rd-stap), ul.vlijst, ol.vlijst")&&!/^let op:?$/i.test(n.textContent.trim())){const volg=n.nextElementSibling;blok.appendChild(n);n=volg;}
   });
-  // uitklappers: plus/min ervoor, en "geciteerd" als het citaat erin staat
+  // uitklappers: plus/min ervoor (de uitklapper met het citaat staat al open)
   body.querySelectorAll("details.vacc>summary").forEach(s=>{
     const t=document.createElement("span");t.className="rd-vt";while(s.firstChild)t.appendChild(s.firstChild);
     s.innerHTML='<span class="rd-plus" aria-hidden="true"></span>';s.appendChild(t);
-    if(s.parentNode.querySelector("mark.hl")){const g=document.createElement("span");g.className="rd-gec";g.textContent="geciteerd";s.appendChild(g);}
   });
   // label boven het (eerste) gemarkeerde stuk
   const hl=body.querySelector("mark.hl");
