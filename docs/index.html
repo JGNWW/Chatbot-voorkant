@@ -3657,7 +3657,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 192";
+const APP_VERSION="build 193";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
@@ -7099,7 +7099,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.class
   d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});
   d.querySelectorAll("a").forEach(a=>a.addEventListener("click",gezien));
+  // Plaats: midden, zo dat de onderkant net over de zoekbalk valt (24px erin).
+  const plaats=()=>{const z=document.querySelector(".composer-pill");if(!z)return;
+    const top=Math.max(16,z.getBoundingClientRect().top+24-d.offsetHeight);
+    d.style.margin="0 auto";d.style.top=top+"px";d.style.bottom="auto";};
   d.showModal();
+  // opnieuw bij een ander schermformaat en als het venster van hoogte verandert (lettertype geladen)
+  plaats();const ro=window.ResizeObserver?new ResizeObserver(plaats):null;if(ro)ro.observe(d);
+  window.addEventListener("resize",plaats);d.addEventListener("close",()=>{window.removeEventListener("resize",plaats);if(ro)ro.disconnect();});
   d.focus(); // focus op het venster zelf: geen focusrand bij openen, Tab gaat naar het kruisje
 })();
 </script>
