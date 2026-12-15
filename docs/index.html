@@ -845,14 +845,7 @@ body.rd .rd-skelet i:nth-child(1){width:92%;}body.rd .rd-skelet i:nth-child(2){w
 
 /* kopiëren voor e-mail of WhatsApp, in plaats van "Simpelere taal" */
 body.rd .simpel-answer{display:none;}
-.rd-kopie{position:relative;}
-body.rd .rd-kopie{display:inline-flex;}
-body.rd .rd-kopie-menu{position:absolute;left:0;bottom:calc(100% + 6px);z-index:30;width:min(360px,80vw);background:#fff;border:1px solid var(--nw-rand);box-shadow:0 10px 26px rgba(21,66,115,.18);}
-body.rd .rd-kopie-menu[hidden]{display:none;}
-body.rd .rd-kopie-menu button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--nw-lijn);background:#fff;padding:10px 14px;font:inherit;cursor:pointer;color:#000;}
-body.rd .rd-kopie-menu button:last-child{border-bottom:0;}
-body.rd .rd-kopie-menu button:hover,body.rd .rd-kopie-menu button:focus-visible{background:var(--nw-grond);}
-body.rd .rd-kopie-menu b{display:block;color:var(--nw-primair);}
+body.rd .rd-kopie-wa svg{flex:none;}
 
 /* welkomstvenster bij het eerste bezoek */
 .welkom{border:0;border-left:6px solid var(--nw-primair);padding:22px 56px 22px 26px;width:min(440px,calc(100vw - 32px));max-width:none;background:#fff;color:#000;box-shadow:0 10px 30px rgba(21,66,115,.22);font-size:1rem;line-height:1.5;}
@@ -866,8 +859,6 @@ body.rd .welkom p a{color:var(--nw-primair);font-weight:700;}
 body.rd .welkom-knop{display:inline-block;margin-top:16px;background:var(--nw-primair);color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:3px;}
 body.rd .welkom-knop:hover{background:var(--nw-hover);}
 .welkom :focus-visible{outline:3px solid var(--nw-focus);outline-offset:2px;}
-body.rd .rd-kopie-menu small{display:block;color:var(--nw-grijs);font-size:.82rem;}
-body.rd .rd-kopie-vb{display:block;margin-top:6px;font-size:.8rem;color:var(--nw-grijs-donker);white-space:pre-wrap;border-left:3px solid var(--nw-lichtblauw);padding-left:8px;max-height:7.5em;overflow:hidden;}
 
 /* instellingen als paneel van rechts met tabbladen */
 body.rd .keybar{position:fixed;top:0;right:0;bottom:0;z-index:62;width:min(420px,100vw);display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px;
@@ -3448,22 +3439,19 @@ function rdWhatsappTekst(r){
 // E-mail: gewone alinea's (zonder kopjespad en aanhalingstekens), de bronlink eronder, met aanhef en groet.
 function rdMailTekst(r){return "Beste meneer/mevrouw,\n\n"+rdWhatsappTekst(r)+"\n\nMet vriendelijke groet,";}
 function rdKopieMenu(slot,r){
+  // Eén keuze per kanaal: de oude "Kopieer antwoord"-knop wordt "Kopieer voor e-mail", met ernaast WhatsApp.
   const ca=slot.querySelector(".copy-answer");if(!ca||!ca.parentNode)return;
-  const wrap=document.createElement("span");wrap.className="rd-kopie";
-  wrap.innerHTML='<button type="button" class="act-btn rd-kopie-knop" aria-haspopup="menu" aria-expanded="false">E-mail of WhatsApp <span aria-hidden="true">▾</span></button>'
-    +'<div class="rd-kopie-menu" role="menu" hidden>'
-    +'<button type="button" role="menuitem" data-vorm="mail"><b>Kopieer voor e-mail</b><small>Met aanhef, het antwoord en de bronlink</small><span class="rd-kopie-vb"></span></button>'
-    +'<button type="button" role="menuitem" data-vorm="whatsapp"><b>Kopieer voor WhatsApp</b><small>Het antwoord met de link eronder, zonder aanhef</small><span class="rd-kopie-vb"></span></button>'
-    +'</div>';
-  ca.parentNode.insertBefore(wrap,ca.nextSibling);
-  const knop=wrap.querySelector(".rd-kopie-knop"),menu=wrap.querySelector(".rd-kopie-menu");
-  const tekst={mail:()=>rdMailTekst(r),whatsapp:()=>rdWhatsappTekst(r)};
-  const open=o=>{menu.hidden=!o;knop.setAttribute("aria-expanded",o);
-    if(o)menu.querySelectorAll("[data-vorm]").forEach(b=>{const t=tekst[b.dataset.vorm]();b.querySelector(".rd-kopie-vb").textContent=t.length>160?t.slice(0,160)+"…":t;});};
-  knop.onclick=e=>{e.stopPropagation();open(menu.hidden);};
-  menu.querySelectorAll("[data-vorm]").forEach(b=>b.onclick=e=>{e.stopPropagation();open(false);copyText(tekst[b.dataset.vorm](),knop);});
-  document.addEventListener("click",e=>{if(!wrap.contains(e.target))open(false);});
-  wrap.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){e.stopPropagation();open(false);knop.focus();}});
+  const svg=d=>'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+d+'</svg>';
+  const IC_MAIL=svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>');
+  const IC_WA=svg('<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z"/>');
+  ca.innerHTML=IC_MAIL+"<span>Kopieer voor e-mail</span>";
+  ca.title="Zet het antwoord met aanhef, groet en bronlink op het klembord";
+  ca.onclick=()=>copyText(rdMailTekst(r),ca);
+  const wa=document.createElement("button");wa.type="button";wa.className="act-btn rd-kopie-wa";
+  wa.title="Zet het antwoord met de bronlink eronder op het klembord, zonder aanhef";
+  wa.innerHTML=IC_WA+"<span>Kopieer voor WhatsApp</span>";
+  wa.onclick=()=>copyText(rdWhatsappTekst(r),wa);
+  ca.parentNode.insertBefore(wa,ca.nextSibling);
 }
 
 // ---- Instellingen als paneel van rechts met tabbladen --------------------------------
@@ -3657,7 +3645,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 193";
+const APP_VERSION="build 194";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
