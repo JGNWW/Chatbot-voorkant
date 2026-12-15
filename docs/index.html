@@ -3442,9 +3442,9 @@ function rdMailTekst(r){return "Beste meneer/mevrouw,\n\n"+rdWhatsappTekst(r)+"\
 function rdKopieMenu(slot,r){
   // Eén keuze per kanaal: de oude "Kopieer antwoord"-knop wordt "Kopieer voor e-mail", met ernaast WhatsApp.
   const ca=slot.querySelector(".copy-answer");if(!ca||!ca.parentNode)return;
-  const svg=d=>'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+d+'</svg>';
-  const IC_MAIL=svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>');
-  const IC_WA=svg('<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z"/>');
+  // Iconen uit de huisstijl (mail, tekstballon zonder hart); kleur volgt de knoptekst.
+  const IC_MAIL='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m1,4v2.14l9.43,5.73c.97.59,2.17.59,3.14,0l9.43-5.73v-2.14H1Z"/><path d="m10.43,14.01L1,8.29v10.71h22v-10.71l-9.43,5.73c-.97.59-2.18.59-3.14,0"/></svg>';
+  const IC_WA='<svg viewBox="3 4 58 58" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M57.77,12.04c-.41-2.5-2.26-4.4-4.69-4.81-7.04-1.2-18.76-1.2-21.11-1.2s-14.07,0-21.11,1.2c-2.43,.42-4.28,2.31-4.69,4.81-1.17,7.22-1.17,8.87-1.17,16.09,0,2.41,0,8.88,1.17,16.09,.41,2.5,2.26,4.39,4.69,4.81,6.4,1.09,16.65,1.19,20.23,1.2l15.64,9.56c.69,.43,1.59,.23,2.02-.45,.2-.32,.26-.68,.21-1.02l-.07-.26h-.01l-4.53-15.97s.26-.29,.54,.11l4.66,7.32c1.19-.13,2.51-.3,3.55-.47,2.43-.42,4.29-2.32,4.69-4.81,1.17-7.22,1.17-13.69,1.17-16.09s0-8.88-1.17-16.09"/></svg>';
   ca.classList.add("rd-kopie-mail");
   ca.innerHTML=IC_MAIL+"<span>Kopieer voor e-mail</span>";
   ca.title="Zet het antwoord met aanhef, groet en bronlink op het klembord";
@@ -3647,7 +3647,7 @@ if(proxyInput){
 }
 fillModels();loadKey();refreshMode();
 // Zichtbaar versielabel: verhoog dit nummer bij elke wijziging om cache te kunnen herkennen.
-const APP_VERSION="build 195";
+const APP_VERSION="build 196";
 {const bs=document.getElementById("buildstatus");if(bs)bs.textContent=APP_VERSION;}
 refreshMode();  // nogmaals, nu het buildnummer bekend is (voor het label in de kop)
 document.getElementById("fb-export").addEventListener("click",exportFeedback);
