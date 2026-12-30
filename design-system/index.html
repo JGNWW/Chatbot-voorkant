@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design system: voorbeelden</title>
+<link rel="stylesheet" href="fonts/font-leo.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+/* Alleen voor deze voorbeeldpagina, niet overnemen */
+.vb{margin-bottom:56px;}
+.vb-stalen{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;}
+.vb-stalen i{display:block;height:64px;border:1px solid var(--ds-rand);}
+.vb-stalen code{display:block;font-size:var(--ds-maat-xs);overflow-wrap:anywhere;}
+.vb-maten p{margin:0;line-height:1.5;}
+.vb-maten code{font-size:var(--ds-maat-s);color:var(--ds-grijs);}
+</style>
+</head>
+<body class="ds">
+
+<header class="ds-kop">
+  <p class="ds-kop-titel">Design system</p>
+  <button class="ds-kop-knop" type="button" data-open="paneel">Instellingen</button>
+  <span class="ds-label">Voorbeeld</span>
+</header>
+<section class="ds-hero">
+  <div class="ds-hero-intro">
+    <svg class="ds-logo" viewBox="0 0 56 56" aria-hidden="true"><path fill="#007bc7" d="M16 16h11v11H16zM29 16h11v11H29zM16 29h11v11H16z"/><path fill="#e17000" d="M29 29h11v11H29z"/></svg>
+    <div><h1>Onderdelen</h1><p>Alle bouwstenen op één pagina</p></div>
+  </div>
+  <label for="zoek">Waar bent u naar op zoek?</label>
+  <form class="ds-zoekbalk" onsubmit="return false">
+    <input id="zoek" type="text" placeholder="Typ hier uw vraag…" autocomplete="off">
+    <button class="ds-knop ds-knop--stil ds-knop--icoon" aria-label="Zoeken"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="m20.59,17.77l-4.54-4.53c.52-.96.81-2.07.81-3.24,0-3.78-3.07-6.85-6.85-6.85s-6.85,3.07-6.85,6.85,3.07,6.85,6.85,6.85c1.15,0,2.24-.29,3.2-.8l4.55,4.55c.71.71,1.87.71,2.58,0l.25-.25c.71-.71.71-1.87,0-2.58m-14.72-7.77c0-2.29,1.86-4.15,4.15-4.15s4.15,1.86,4.15,4.15-1.86,4.15-4.15,4.15-4.15-1.86-4.15-4.15"/></svg></button>
+  </form>
+  <p class="ds-hero-noot">Kop, hero en zoekbalk vormen samen één blauw vlak.</p>
+</section>
+
+<main class="ds-inhoud">
+
+<section class="vb"><h2 class="ds-sectiekop">Kleuren</h2><div class="vb-stalen" id="stalen"></div></section>
+
+<section class="vb vb-maten"><h2 class="ds-sectiekop">Lettergroottes</h2><div id="maten"></div></section>
+
+<section class="vb"><h2 class="ds-sectiekop">Knoppen</h2>
+  <div class="ds-knoppen">
+    <button class="ds-knop">Hoofdknop</button>
+    <button class="ds-knop ds-knop--rand">Tweede knop</button>
+    <button class="ds-knop ds-knop--stil">Stille knop</button>
+    <button class="ds-knop ds-knop--gevaar">Stoppen</button>
+    <button class="ds-knop ds-knop--goed">Gekopieerd</button>
+    <button class="ds-knop" disabled>Niet beschikbaar</button>
+  </div>
+</section>
+
+<section class="vb"><h2 class="ds-sectiekop">Velden</h2>
+  <div class="ds-veld"><label for="v1">Land</label><span class="ds-uitleg" id="v1u">Het land waar u nu woont.</span>
+    <select class="ds-invoer" id="v1" aria-describedby="v1u"><option>België</option><option>Duitsland</option></select></div>
+  <div class="ds-veld"><label for="v2">E-mailadres</label>
+    <input class="ds-invoer" id="v2" type="email" value="naam@" aria-invalid="true" aria-describedby="v2f"><span class="ds-veld-fout" id="v2f">Vul een volledig e-mailadres in.</span></div>
+  <label class="ds-vink"><input type="checkbox" checked><span>Stuur mij een bevestiging</span><span class="ds-uitleg">U krijgt één bericht.</span></label>
+</section>
+
+<section class="vb"><h2 class="ds-sectiekop">Tijdlijn, vraag en kaarten</h2>
+  <ol class="ds-tijdlijn">
+    <li>
+      <p class="ds-vraag"><small>Vraag</small>Hoe werkt een kaart?</p>
+      <div class="ds-kaart">
+        <p class="ds-kaart-kop">Gewone kaart</p>
+        <p>Een kaart is een wit vlak met een streep links. Een nummer verwijst naar een bron <button class="ds-nummer" aria-label="Bron 1">1</button>.</p>
+        <blockquote class="ds-citaat"><p>Een citaat krijgt een dunne lichtblauwe streep. <mark>Een markering is geel.</mark></p></blockquote>
+        <div class="ds-kaart-voet"><button class="ds-knop">Kopiëren</button><button class="ds-knop ds-knop--rand">Delen</button></div>
+      </div>
+      <div class="ds-kaart ds-kaart--accent">
+        <p class="ds-kaart-kop">Accentkaart</p>
+        <p>Voor een ander soort informatie, bijvoorbeeld alleen voor medewerkers <span class="ds-nummer ds-nummer--accent">A</span>.</p>
+      </div>
+    </li>
+    <li>
+      <p class="ds-vraag"><small>Vervolgvraag</small>Hoe ziet laden eruit?</p>
+      <div class="ds-kaart">
+        <ul class="ds-voortgang"><li class="ds-klaar">Pagina's gezocht</li><li class="ds-bezig">Antwoord samenstellen</li><li>Bronnen controleren</li></ul>
+        <div class="ds-skelet" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="vb"><h2 class="ds-sectiekop">Linklijst</h2>
+  <ul class="ds-linklijst ds-linklijst--breed">
+    <li><a class="ds-link" href="#">Een link met een rond pijltje</a></li>
+    <li><a class="ds-link" href="#"><span>Een bron met toelichting<small>Bijgewerkt op 1 januari</small></span></a></li>
+    <li><a class="ds-link ds-link--accent" href="#">Een link in de accentkleur</a></li>
+  </ul>
+</section>
+
+<section class="vb"><h2 class="ds-sectiekop">Tabel</h2>
+  <div class="ds-kaart"><table class="ds-tabel"><thead><tr><th>Product</th><th class="ds-getal">Prijs</th></tr></thead><tbody><tr><td>Voorbeeld A</td><td class="ds-getal">€ 12,50</td></tr><tr><td>Voorbeeld B</td><td class="ds-getal">€ 108,00</td></tr></tbody></table></div>
+</section>
+
+<section class="vb"><h2 class="ds-sectiekop">Uitklappers</h2>
+  <details class="ds-uitklap" open><summary>Een geopende uitklapper</summary><div><p>De titel verandert niet van vorm; alleen de plus wordt een min.</p></div></details>
+  <details class="ds-uitklap"><summary>Een gesloten uitklapper</summary><div><p>Inhoud.</p></div></details>
+</section>
+
+<section class="vb"><h2 class="ds-sectiekop">Keuzes</h2>
+  <div class="ds-vlak ds-keuzes" id="keuzes"><button class="ds-keuze" aria-pressed="true">Eerste aanvraag</button><button class="ds-keuze" aria-pressed="false">Verlenging</button></div>
+</section>
+
+<section class="vb"><h2 class="ds-sectiekop">Meldingen en labels</h2>
+  <div class="ds-letop"><b>Let op</b><p>Een rustige opmerking binnen lopende tekst.</p></div>
+  <div class="ds-melding"><b>Waarschuwing</b><p>Iets waar de lezer rekening mee moet houden.</p></div>
+  <div class="ds-melding ds-melding--fout" role="alert"><b>Het is niet gelukt</b><p>Zeg wat er misging en wat de lezer kan doen.</p></div>
+  <p><span class="ds-label">Demo</span> <span class="ds-label ds-label--primair">Citaat</span></p>
+  <div class="ds-kaart"><span class="ds-status">Klaar voor gebruik</span></div>
+</section>
+
+<section class="vb"><h2 class="ds-sectiekop">Venster en zijpaneel</h2>
+  <div class="ds-knoppen"><button class="ds-knop" data-open="venster">Open venster</button><button class="ds-knop ds-knop--rand" data-open="paneel">Open zijpaneel</button></div>
+</section>
+</main>
+
+<footer><div class="ds-voet">Naam van de organisatie</div>
+<nav class="ds-voet-links" aria-label="Voet"><a href="#">Over deze site</a><a href="#">Contact</a></nav></footer>
+
+<dialog class="ds-venster" id="venster" aria-labelledby="vt">
+  <button class="ds-knop ds-knop--stil ds-knop--icoon ds-sluit" data-sluit aria-label="Sluiten">✕</button>
+  <h2 id="vt">Welkom</h2><p>Een kort bericht met één duidelijke vervolgstap.</p><button class="ds-knop" data-sluit>Begrepen</button>
+</dialog>
+
+<dialog class="ds-paneel" id="paneel" aria-labelledby="pt">
+  <div class="ds-paneel-kop"><h2 id="pt">Instellingen</h2><button class="ds-knop ds-knop--rand ds-knop--icoon" data-sluit aria-label="Sluiten">✕</button></div>
+  <div class="ds-tabs" role="tablist">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Weergave</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Geavanceerd</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1"><label class="ds-vink"><input type="checkbox"><span>Meettijden tonen</span><span class="ds-uitleg">Laat zien hoe lang elke stap duurde.</span></label></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="ds-veld"><label for="m">Model</label><select class="ds-invoer" id="m"><option>Standaard</option></select></div></div>
+</dialog>
+
+<script>
+// Kleuren en maten komen rechtstreeks uit tokens.css, zodat deze pagina nooit achterloopt.
+const stijl=getComputedStyle(document.documentElement);
+const namen=[...document.styleSheets].find(s=>s.href&&s.href.endsWith("tokens.css"));
+let tokens=[];
+try{tokens=[...namen.cssRules[0].style];}catch(e){ // browser blokkeert lezen via file://
+  document.getElementById("stalen").textContent="Open deze pagina via een webserver om de kleuren te zien (zie README.md).";}
+for(const n of tokens){
+  const w=stijl.getPropertyValue(n).trim();
+  if(/^#/.test(w)){const d=document.createElement("div"),i=document.createElement("i"),c=document.createElement("code");i.style.background=`var(${n})`;c.textContent=`${n} ${w}`;d.append(i,c);document.getElementById("stalen").append(d);}
+  if(n.startsWith("--ds-maat-")){const p=document.createElement("p"),c=document.createElement("code");p.style.fontSize=`var(${n})`;c.textContent=n;p.append("Voorbeeldtekst ",c);document.getElementById("maten").append(p);}
+}
+
+// Venster en zijpaneel. Escape en het terugzetten van de focus doet <dialog> zelf.
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());
+document.querySelectorAll("[data-sluit]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+
+// Tabbladen: klikken en pijltjestoetsen.
+document.querySelectorAll(".ds-tabs").forEach(lijst=>{
+  const tabs=[...lijst.querySelectorAll('[role="tab"]')];
+  const kies=t=>tabs.forEach(x=>{const aan=x===t;x.setAttribute("aria-selected",aan);x.tabIndex=aan?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!aan;});
+  tabs.forEach((t,i)=>{t.onclick=()=>kies(t);t.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(!s)return;const n=tabs[(i+s+tabs.length)%tabs.length];kies(n);n.focus();};});
+});
+
+// Keuzes: één tegelijk.
+const keuzes=document.querySelectorAll("#keuzes .ds-keuze");
+keuzes.forEach(k=>k.onclick=()=>keuzes.forEach(x=>x.setAttribute("aria-pressed",x===k)));
+</script>
+</body>
+</html>
