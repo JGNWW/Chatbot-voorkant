@@ -1,0 +1,200 @@
+/* Onderdelen van het ontwerp. Vereist tokens.css. Alles begint met ds-, zodat het niet botst met
+   bestaande stijlen. De klasse "ds" (op <body> of een omhullend element) zet de basisstijl aan.
+   Voorbeelden van de HTML staan in index.html. */
+
+/* ---------- Basis ---------- */
+.ds,.ds *,.ds *::before,.ds *::after{box-sizing:border-box;}
+.ds{margin:0;font-family:var(--ds-letter);font-size:var(--ds-maat-m);line-height:var(--ds-regel);color:var(--ds-tekst);background:var(--ds-grond);-webkit-font-smoothing:antialiased;}
+:where(.ds) a{color:var(--ds-primair);text-underline-offset:4px;text-decoration-thickness:1px;}
+:where(.ds) a:hover{text-decoration-thickness:2px;}
+:where(.ds) :focus-visible{outline:3px solid var(--ds-focus);outline-offset:2px;}
+:where(.ds) :is(h1,h2,h3){margin:0 0 var(--ds-ruimte-3);line-height:var(--ds-regel-kop);}
+:where(.ds) h1{font-size:var(--ds-maat-xxl);}
+:where(.ds) h2{font-size:var(--ds-maat-xl);}
+:where(.ds) h3{font-size:var(--ds-maat-l);}
+:where(.ds) p{margin:0 0 var(--ds-ruimte-3);}
+:where(.ds) li::marker{color:var(--ds-primair);}
+:where(.ds) mark{background:var(--ds-focus);color:var(--ds-tekst);}
+.ds-inhoud{padding:var(--ds-ruimte-6) var(--ds-zijkant);}
+/* Kopje boven een groep: hoofdletters met lucht ertussen */
+.ds-sectiekop{margin:0 0 var(--ds-ruimte-4);font-size:var(--ds-maat-s);font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ds-tekst);}
+
+/* ---------- Banden: kop, hero en voet ---------- */
+.ds-kop{display:flex;align-items:center;gap:var(--ds-ruimte-4);min-height:84px;padding:var(--ds-ruimte-3) var(--ds-zijkant);background:var(--ds-primair);color:var(--ds-op-primair);border-bottom-right-radius:var(--ds-hoek-band);}
+.ds-kop-titel{margin:0 auto 0 0;font-size:var(--ds-maat-l);font-weight:700;}
+.ds-logo{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--ds-vlak);box-shadow:0 0 0 3px rgba(255,255,255,.35);}
+.ds-kop-knop{display:inline-flex;align-items:center;gap:var(--ds-ruimte-2);padding:var(--ds-ruimte-2) var(--ds-ruimte-3);border:0;border-radius:var(--ds-hoek);background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;}
+.ds-kop-knop:hover{background:rgba(255,255,255,.14);}
+.ds-kop-knop[aria-expanded="true"]{background:var(--ds-vlak);color:var(--ds-primair);}
+.ds-hero{padding:var(--ds-ruimte-6) var(--ds-zijkant) 60px;background:var(--ds-primair);color:var(--ds-op-primair);border-bottom-right-radius:var(--ds-hoek-band-groot);}
+.ds-hero-intro{display:flex;align-items:center;gap:var(--ds-ruimte-5);margin-bottom:var(--ds-ruimte-5);}
+.ds-hero-intro :is(h1,h2,p){margin:0;}
+.ds-hero-intro .ds-logo{width:104px;height:104px;box-shadow:0 0 0 5px rgba(255,255,255,.3);}
+.ds-hero-intro p{font-size:var(--ds-maat-l);}
+.ds-hero label{display:block;margin-bottom:var(--ds-ruimte-3);font-size:var(--ds-maat-l);}
+.ds-hero-noot{margin:var(--ds-ruimte-3) 0 0;font-size:var(--ds-maat-s);}
+/* Kop direct boven een hero: één doorlopend vlak, dus geen ronde hoek */
+.ds-kop:has(+.ds-hero){border-bottom-right-radius:0;}
+.ds-voet{display:flex;align-items:center;gap:var(--ds-ruimte-4);padding:var(--ds-ruimte-5) var(--ds-zijkant);background:var(--ds-primair);color:var(--ds-op-primair);font-size:var(--ds-maat-xl);font-weight:700;}
+.ds-voet-links{display:flex;flex-wrap:wrap;gap:var(--ds-ruimte-3) 72px;padding:var(--ds-ruimte-4) var(--ds-zijkant);background:var(--ds-grijs);border-bottom-left-radius:48px;}
+.ds-voet-links a{color:#fff;}
+
+/* ---------- Knoppen ---------- */
+.ds-knop{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-ruimte-2);min-height:44px;padding:var(--ds-ruimte-2) var(--ds-ruimte-4);border:2px solid var(--ds-primair);border-radius:var(--ds-hoek);background:var(--ds-primair);color:var(--ds-op-primair);font:inherit;font-weight:700;line-height:var(--ds-regel-kop);text-decoration:none;cursor:pointer;transition:background .12s,border-color .12s,color .12s;}
+.ds-knop:hover{background:var(--ds-primair-donker);border-color:var(--ds-primair-donker);}
+.ds-knop--rand{background:var(--ds-vlak);color:var(--ds-primair);}
+.ds-knop--rand:hover{background:var(--ds-grond);border-color:var(--ds-primair-donker);color:var(--ds-primair-donker);}
+.ds-knop--stil{border-color:transparent;background:transparent;color:var(--ds-primair);}
+.ds-knop--stil:hover{border-color:transparent;background:var(--ds-grond);color:var(--ds-primair-donker);}
+.ds-knop--gevaar{border-color:var(--ds-fout);background:var(--ds-vlak);color:var(--ds-fout);}
+.ds-knop--gevaar:hover{border-color:var(--ds-fout);background:var(--ds-fout-zacht);}
+.ds-knop--goed,.ds-knop--goed:hover{border-color:var(--ds-goed);background:var(--ds-goed);color:#fff;}
+.ds-knop--icoon{width:44px;padding:0;}
+.ds-knop:disabled{border-color:var(--ds-lijn);background:var(--ds-lijn);color:var(--ds-grijs);cursor:not-allowed;}
+.ds-knoppen{display:flex;flex-wrap:wrap;gap:var(--ds-ruimte-3);}
+
+/* ---------- Velden ---------- */
+.ds-veld{display:grid;gap:var(--ds-ruimte-1);margin-bottom:var(--ds-ruimte-4);}
+.ds-veld>label{font-weight:700;}
+.ds-uitleg{font-size:var(--ds-maat-s);line-height:1.4;color:var(--ds-grijs);}
+.ds-invoer{width:100%;min-height:44px;padding:var(--ds-ruimte-2) var(--ds-ruimte-3);border:1px solid var(--ds-grijs);border-radius:var(--ds-hoek);background:var(--ds-vlak);color:var(--ds-tekst);font:inherit;}
+.ds-invoer[aria-invalid="true"]{border:2px solid var(--ds-fout);}
+.ds-veld-fout{font-size:var(--ds-maat-s);font-weight:700;color:var(--ds-fout);}
+.ds-vink{display:grid;grid-template-columns:20px 1fr;gap:0 var(--ds-ruimte-2);align-items:start;margin-bottom:var(--ds-ruimte-3);cursor:pointer;}
+.ds-vink input{width:18px;height:18px;margin:5px 0 0;accent-color:var(--ds-primair);}
+.ds-vink .ds-uitleg{grid-column:2;}
+/* Grote zoek- of invoerbalk met knoppen erin */
+.ds-zoekbalk{display:flex;align-items:center;gap:var(--ds-ruimte-1);min-height:64px;padding:0 var(--ds-ruimte-2) 0 var(--ds-ruimte-4);border:1px solid var(--ds-grijs);border-radius:var(--ds-hoek);background:var(--ds-vlak);color:var(--ds-tekst);box-shadow:var(--ds-schaduw-veld);}
+.ds-zoekbalk input{flex:1;min-width:0;height:48px;border:0;background:none;color:inherit;font:inherit;}
+.ds-zoekbalk input:focus{outline:none;}
+.ds-zoekbalk:has(input:focus-visible){outline:3px solid var(--ds-focus);outline-offset:2px;}
+.ds-hero .ds-zoekbalk{border-color:var(--ds-vlak);box-shadow:none;}
+
+/* ---------- Kaarten ---------- */
+/* Wit vlak met een dikke streep links. Blauw is gewoon, accent is een andere soort informatie. */
+.ds-kaart{padding:var(--ds-ruimte-5) 30px;border-left:6px solid var(--ds-primair);background:var(--ds-vlak);}
+.ds-kaart+.ds-kaart{margin-top:var(--ds-ruimte-4);}
+.ds-kaart>:last-child{margin-bottom:0;}
+.ds-kaart-kop{margin:0 0 var(--ds-ruimte-3);font-size:var(--ds-maat-s);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ds-primair);}
+.ds-kaart--accent{border-left-color:var(--ds-accent);}
+.ds-kaart--accent .ds-kaart-kop{color:var(--ds-accent-tekst);}
+.ds-kaart-voet{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ds-ruimte-3);margin-top:var(--ds-ruimte-5);padding-top:var(--ds-ruimte-4);border-top:1px solid var(--ds-lijn);}
+.ds-vlak{padding:var(--ds-ruimte-4);background:var(--ds-grond);}
+.ds-citaat{margin:0 0 var(--ds-ruimte-4);padding:var(--ds-ruimte-1) var(--ds-ruimte-4);border-left:3px solid var(--ds-primair-licht);}
+.ds-citaat>:last-child{margin-bottom:0;}
+
+/* ---------- Labels en nummers ---------- */
+.ds-label{display:inline-block;padding:2px var(--ds-ruimte-2);border-radius:var(--ds-hoek);background:var(--ds-label);color:#000;font-size:var(--ds-maat-xs);font-weight:700;letter-spacing:.04em;}
+.ds-label--primair{background:var(--ds-primair);color:var(--ds-op-primair);}
+.ds-status{display:inline-flex;align-items:center;gap:6px;padding:2px var(--ds-ruimte-3);border-radius:var(--ds-hoek-pil);background:var(--ds-grond);color:var(--ds-tekst-zacht);font-size:var(--ds-maat-s);}
+.ds-status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ds-primair);}
+.ds-nummer{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border:0;border-radius:var(--ds-hoek-pil);background:var(--ds-primair);color:var(--ds-op-primair);font:inherit;font-size:var(--ds-maat-xs);font-weight:700;line-height:1;text-decoration:none;vertical-align:2px;}
+:is(a,button).ds-nummer{cursor:pointer;}
+:is(a,button).ds-nummer:hover{background:var(--ds-primair-donker);}
+.ds-nummer--accent{background:var(--ds-accent-tekst);color:#fff;}
+
+/* ---------- Meldingen ---------- */
+.ds-letop{margin:var(--ds-ruimte-4) 0;padding:2px 0 2px var(--ds-ruimte-4);border-left:4px solid var(--ds-primair);}
+.ds-letop>b:first-child{display:block;}
+.ds-letop>:last-child{margin-bottom:0;}
+.ds-melding{margin:var(--ds-ruimte-4) 0;padding:var(--ds-ruimte-3) var(--ds-ruimte-4);border:1px solid var(--ds-waarschuwing-rand);background:var(--ds-waarschuwing-vlak);}
+.ds-melding>b:first-child{display:block;color:var(--ds-waarschuwing-tekst);}
+.ds-melding--fout{border-color:var(--ds-fout);background:var(--ds-fout-zacht);}
+.ds-melding--fout>b:first-child{color:var(--ds-fout);}
+.ds-melding>:last-child{margin-bottom:0;}
+
+/* ---------- Lijsten ---------- */
+/* Lijst met links of knoppen en een rond pijltje ervoor */
+.ds-linklijst{display:grid;gap:var(--ds-ruimte-3) 40px;margin:0;padding:0;list-style:none;}
+.ds-linklijst--breed{grid-template-columns:1fr 1fr;}
+.ds-link{display:inline-flex;align-items:flex-start;gap:var(--ds-ruimte-3);padding:0;border:0;background:none;color:var(--ds-primair);font:inherit;line-height:1.5;text-align:left;text-decoration:none;cursor:pointer;}
+.ds-link::before{content:"";flex:none;width:26px;height:26px;background:currentColor;
+  --ds-pijl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath fill-rule='evenodd' d='M13 0a13 13 0 1 0 0 26a13 13 0 0 0 0-26zM14.2 7.6 13 8.8l3.3 3.3H6v1.8h10.3L13 17.2l1.2 1.2 5.4-5.4z'/%3E%3C/svg%3E");
+  -webkit-mask:var(--ds-pijl) center/contain no-repeat;mask:var(--ds-pijl) center/contain no-repeat;}
+.ds-link:hover{text-decoration:underline;text-underline-offset:4px;}
+.ds-link small{display:block;font-size:var(--ds-maat-s);color:var(--ds-tekst-zacht);}
+.ds-link--accent{color:var(--ds-accent-tekst);}
+.ds-tabel{width:100%;border-collapse:collapse;margin:0 0 var(--ds-ruimte-4);line-height:1.5;}
+.ds-tabel :is(th,td){padding:var(--ds-ruimte-2) var(--ds-ruimte-3) var(--ds-ruimte-2) 0;text-align:left;vertical-align:top;}
+.ds-tabel th{border-bottom:2px solid var(--ds-tekst);}
+.ds-tabel td{border-bottom:1px solid var(--ds-rand);}
+.ds-tabel tr:last-child td{border-bottom:0;}
+.ds-tabel .ds-getal{padding-right:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+
+/* ---------- Uitklapper: <details class="ds-uitklap"><summary> ---------- */
+.ds-uitklap{position:relative;padding:var(--ds-ruimte-3) 0;}
+.ds-uitklap::before{content:"";position:absolute;left:0;top:0;width:100px;border-top:1px solid var(--ds-primair);}
+.ds-uitklap>summary{position:relative;padding-left:32px;font-weight:700;list-style:none;cursor:pointer;}
+.ds-uitklap>summary::-webkit-details-marker{display:none;}
+.ds-uitklap>summary:hover{text-decoration:underline;text-underline-offset:4px;}
+.ds-uitklap>summary::before,.ds-uitklap>summary::after{content:"";position:absolute;background:var(--ds-primair);}
+.ds-uitklap>summary::before{left:1px;top:12px;width:16px;height:3px;}
+.ds-uitklap>summary::after{left:7.5px;top:5.5px;width:3px;height:16px;}
+.ds-uitklap[open]>summary::after{visibility:hidden;}
+.ds-uitklap>div{padding:var(--ds-ruimte-3) 0 0 32px;}
+
+/* ---------- Keuzes ---------- */
+.ds-keuzes{display:grid;gap:var(--ds-ruimte-2);}
+.ds-keuze{display:flex;align-items:center;gap:var(--ds-ruimte-3);width:100%;min-height:44px;padding:var(--ds-ruimte-2) var(--ds-ruimte-3);border:1px solid var(--ds-rand);border-radius:var(--ds-hoek);background:var(--ds-vlak);color:var(--ds-primair);font:inherit;font-weight:700;text-align:left;cursor:pointer;}
+.ds-keuze::before{content:"";flex:none;width:16px;height:16px;border:2px solid var(--ds-grijs);border-radius:50%;background:var(--ds-vlak);}
+.ds-keuze:hover{border-color:var(--ds-primair);}
+.ds-keuze[aria-pressed="true"]{border-color:var(--ds-primair);background:var(--ds-primair-zacht);color:var(--ds-primair-donker);}
+.ds-keuze[aria-pressed="true"]::before{border-color:var(--ds-primair);background:var(--ds-primair);box-shadow:inset 0 0 0 2px var(--ds-vlak);}
+
+/* ---------- Tijdlijn met genummerde stappen ---------- */
+.ds-tijdlijn{margin:0;padding:0;list-style:none;counter-reset:ds-stap;}
+.ds-tijdlijn>li{position:relative;padding:0 0 28px var(--ds-ruimte-7);counter-increment:ds-stap;}
+.ds-tijdlijn>li::before{content:counter(ds-stap);position:absolute;left:0;top:2px;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:2px solid var(--ds-primair);border-radius:50%;background:var(--ds-vlak);color:var(--ds-primair);font-weight:700;}
+.ds-tijdlijn>li:not(:last-child)::after{content:"";position:absolute;left:16px;top:40px;bottom:2px;width:2px;background:var(--ds-rand);}
+.ds-tijdlijn>li:is(:last-child,[aria-current])::before{background:var(--ds-primair);color:var(--ds-op-primair);}
+/* Grote vraag of kop met een accentstreep */
+.ds-vraag{margin:0 0 var(--ds-ruimte-5);padding-left:33px;border-left:3px solid var(--ds-accent);font-size:var(--ds-maat-xl);font-weight:400;line-height:var(--ds-regel-kop);}
+.ds-vraag small{display:block;margin-bottom:2px;font-size:var(--ds-maat-m);color:var(--ds-accent-tekst);}
+
+/* ---------- Voortgang ---------- */
+.ds-voortgang{display:grid;gap:var(--ds-ruimte-2);margin:0 0 var(--ds-ruimte-4);padding:0;list-style:none;}
+.ds-voortgang li{display:flex;align-items:center;gap:var(--ds-ruimte-3);color:var(--ds-grijs);}
+.ds-voortgang li::before{content:"";flex:none;width:22px;height:22px;border:2px solid var(--ds-rand);border-radius:50%;}
+.ds-voortgang .ds-klaar{color:var(--ds-tekst);}
+.ds-voortgang .ds-klaar::before{border-color:var(--ds-primair);background:var(--ds-primair) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' d='m4.5 9.5 3 3 6-7'/%3E%3C/svg%3E") center/18px no-repeat;}
+.ds-voortgang .ds-bezig{color:var(--ds-tekst);font-weight:700;}
+.ds-voortgang .ds-bezig::before{border-color:var(--ds-primair);border-right-color:transparent;animation:ds-draai 1s linear infinite;}
+.ds-skelet{display:grid;gap:var(--ds-ruimte-2);}
+.ds-skelet i{display:block;height:12px;background:linear-gradient(90deg,var(--ds-lijn),#f4f7f8,var(--ds-lijn));background-size:300% 100%;animation:ds-glim 1.3s linear infinite;}
+.ds-skelet i:nth-child(3n+2){width:78%;}
+.ds-skelet i:nth-child(3n){width:44%;}
+@keyframes ds-draai{to{transform:rotate(360deg);}}
+@keyframes ds-glim{from{background-position:100% 0;}to{background-position:-100% 0;}}
+
+/* ---------- Tabbladen ---------- */
+.ds-tabs{display:flex;gap:2px;margin-bottom:var(--ds-ruimte-4);border-bottom:2px solid var(--ds-lijn);overflow-x:auto;}
+.ds-tabs button{flex:none;min-height:44px;padding:var(--ds-ruimte-2) var(--ds-ruimte-3);border:0;border-bottom:3px solid transparent;background:none;color:var(--ds-tekst-zacht);font:inherit;font-weight:700;cursor:pointer;}
+.ds-tabs button:focus-visible{outline-offset:-3px;}
+.ds-tabs button[aria-selected="true"]{border-bottom-color:var(--ds-primair);color:var(--ds-primair);}
+
+/* ---------- Venster en zijpaneel: beide een <dialog>, openen met showModal() ---------- */
+.ds-venster{width:min(440px,calc(100vw - 32px));padding:22px 56px 22px 26px;border:0;border-left:6px solid var(--ds-primair);background:var(--ds-vlak);color:var(--ds-tekst);box-shadow:var(--ds-schaduw-venster);}
+.ds-venster h2{margin-bottom:var(--ds-ruimte-2);font-size:var(--ds-maat-l);color:var(--ds-lint);}
+.ds-paneel{width:min(420px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto;padding:var(--ds-ruimte-4) var(--ds-ruimte-5) var(--ds-ruimte-5);border:0;background:var(--ds-vlak);color:var(--ds-tekst);box-shadow:var(--ds-schaduw-paneel);overflow-y:auto;}
+.ds-paneel--breed{width:min(600px,100vw);}
+.ds-paneel-kop{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-ruimte-3);margin-bottom:var(--ds-ruimte-3);}
+.ds-paneel-kop h2{margin:0;font-size:var(--ds-maat-l);}
+:is(.ds-venster,.ds-paneel)::backdrop{background:var(--ds-dim);}
+.ds-venster>.ds-sluit{position:absolute;top:var(--ds-ruimte-2);right:var(--ds-ruimte-2);}
+
+/* ---------- Mobiel en minder beweging ---------- */
+@media (max-width:760px){
+  .ds-kop{min-height:68px;}
+  .ds-logo{width:44px;height:44px;}
+  .ds-hero-intro .ds-logo{width:64px;height:64px;}
+  .ds-hero{padding-bottom:40px;}
+  .ds-linklijst--breed{grid-template-columns:1fr;}
+  .ds-kaart{padding:var(--ds-ruimte-4);}
+  .ds-vraag{padding-left:var(--ds-ruimte-4);}
+  .ds-tijdlijn>li{padding-left:0;}
+  .ds-tijdlijn>li::before,.ds-tijdlijn>li::after{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .ds-voortgang .ds-bezig::before,.ds-skelet i{animation:none;}
+  .ds-knop{transition:none;}
+}

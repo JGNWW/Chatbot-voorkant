@@ -1,0 +1,74 @@
+/* Design tokens: alle vaste waarden van het ontwerp. Wil je een ander uiterlijk, pas dan alleen
+   dit bestand aan (of overschrijf losse variabelen in je eigen CSS). */
+:root{
+  /* Hoofdkleur: banden, links, knoppen */
+  --ds-primair:#007bc7;
+  --ds-primair-donker:#00537c;   /* aanwijzen (hover) */
+  --ds-primair-licht:#8fcae7;    /* zachte streep, bv. langs een citaat */
+  --ds-primair-zacht:#dcedf8;    /* gekozen of aangewezen vlak */
+  --ds-op-primair:#fff;          /* tekst op de hoofdkleur */
+  --ds-lint:#154273;             /* donkerblauw: titel van een venster */
+
+  /* Accent: een tweede soort informatie naast de hoofdkleur (in Leo: de vraag en interne info) */
+  --ds-accent:#e17000;           /* alleen strepen en vlakken: te licht voor tekst */
+  --ds-accent-tekst:#ba5c00;     /* tekst, en vlakken met witte tekst */
+
+  /* Vlakken, tekst en lijnen */
+  --ds-grond:#f1faff;            /* achtergrond van de pagina */
+  --ds-vlak:#fff;                /* kaarten, vensters, velden */
+  --ds-tekst:#000;
+  --ds-tekst-zacht:#4b5053;
+  --ds-grijs:#5e6568;            /* rand van velden, voetbalk, bijzaken */
+  --ds-rand:#bdc6c9;
+  --ds-lijn:#e4e8e9;
+
+  /* Betekenis */
+  --ds-focus:#ffd372;            /* focusrand en markering */
+  --ds-label:#ffb612;
+  --ds-goed:#39870c;
+  --ds-fout:#d52b1e;
+  --ds-fout-zacht:#fdecea;
+  --ds-waarschuwing-vlak:#fff8e6;
+  --ds-waarschuwing-rand:#f1d58f;
+  --ds-waarschuwing-tekst:#7a4f00;
+
+  /* Letter */
+  --ds-letter:"font-leo","Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --ds-maat-xs:.75rem;
+  --ds-maat-s:.875rem;
+  --ds-maat-m:1.0625rem;         /* lopende tekst, 17 px */
+  --ds-maat-l:1.25rem;
+  --ds-maat-xl:1.6rem;
+  --ds-maat-xxl:2.4rem;
+  --ds-regel:1.6;
+  --ds-regel-kop:1.25;
+
+  /* Afstanden */
+  --ds-ruimte-1:4px;
+  --ds-ruimte-2:8px;
+  --ds-ruimte-3:12px;
+  --ds-ruimte-4:16px;
+  --ds-ruimte-5:24px;
+  --ds-ruimte-6:36px;
+  --ds-ruimte-7:56px;
+
+  /* Hoeken: vlakken zijn recht, bediening is licht afgerond, banden hebben één grote ronde hoek */
+  --ds-hoek:3px;
+  --ds-hoek-pil:999px;
+  --ds-hoek-band:56px;
+  --ds-hoek-band-groot:96px;
+
+  /* Schaduwen: alleen voor wat boven de pagina zweeft */
+  --ds-schaduw-veld:0 6px 24px rgba(21,66,115,.10);
+  --ds-schaduw-venster:0 10px 30px rgba(21,66,115,.22);
+  --ds-schaduw-paneel:-8px 0 30px rgba(21,66,115,.22);
+  --ds-dim:rgba(0,0,0,.35);
+
+  /* Indeling: de inhoud is hooguit 992 px breed en staat in het midden */
+  --ds-breedte:992px;
+  --ds-marge:24px;
+  --ds-zijkant:max(var(--ds-marge),calc((100% - var(--ds-breedte)) / 2));
+}
+@media (max-width:760px){
+  :root{--ds-marge:16px;--ds-maat-xl:1.3rem;--ds-maat-xxl:1.6rem;--ds-hoek-band:32px;--ds-hoek-band-groot:48px;}
+}
